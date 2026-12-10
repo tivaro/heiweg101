@@ -1,0 +1,53 @@
+[
+  {
+    "file": "entrance_west_native.png",
+    "pano": "dr6UcKHwWPaIw-wqIu_JgA",
+    "capture_date": "2025-04",
+    "source_rectangle": [
+      1765,
+      3796,
+      2665,
+      4506
+    ],
+    "dimensions": [
+      900,
+      774
+    ],
+    "attribution_footer_height": 64,
+    "maps_url": "https://www.google.com/maps/@51.8143299,5.8494492,23a,60y,137.77h,90t/data=!3m7!1e1!3m5!1sdr6UcKHwWPaIw-wqIu_JgA!2e0!6shttps%3A%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3Ddr6UcKHwWPaIw-wqIu_JgA%26yaw%3D137.77!7i16384!8i8192"
+  },
+  {
+    "file": "entrance_east_native.png",
+    "pano": "MzVeDHuatDxnnxN70ewqdw",
+    "capture_date": "2025-04",
+    "source_rectangle": [
+      4782,
+      3716,
+      5862,
+      4506
+    ],
+    "dimensions": [
+      1080,
+      854
+    ],
+    "attribution_footer_height": 64,
+    "maps_url": "https://www.google.com/maps/@51.8143248,5.8496843,23a,60y,192.39h,90t/data=!3m7!1e1!3m5!1sMzVeDHuatDxnnxN70ewqdw!2e0!6shttps%3A%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DMzVeDHuatDxnnxN70ewqdw%26yaw%3D192.39!7i16384!8i8192"
+  },
+  {
+    "file": "gable_west_native.png",
+    "pano": "dr6UcKHwWPaIw-wqIu_JgA",
+    "capture_date": "2025-04",
+    "source_rectangle": [
+      1695,
+      3156,
+      2845,
+      3946
+    ],
+    "dimensions": [
+      1150,
+      854
+    ],
+    "attribution_footer_height": 64,
+    "maps_url": "https://www.google.com/maps/@51.8143299,5.8494492,23a,60y,137.77h,90t/data=!3m7!1e1!3m5!1sdr6UcKHwWPaIw-wqIu_JgA!2e0!6shttps%3A%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3Ddr6UcKHwWPaIw-wqIu_JgA%26yaw%3D137.77!7i16384!8i8192"
+  }
+]

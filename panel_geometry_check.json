@@ -1,0 +1,449 @@
+{
+  "pitch_mm": 0.1,
+  "sources": {
+    "accessories_1": {
+      "1_black.stl": "fbbec48a3824ae0972850712e4e6ea864cee5373e81878392ea00b9d4b9154db",
+      "2_white.stl": "bfa18809d49ac5a039853f57a75027f683dbdf1588e33a1fded02b28a47baaad",
+      "glued/1_black.stl": "fbbec48a3824ae0972850712e4e6ea864cee5373e81878392ea00b9d4b9154db",
+      "glued/2_white.stl": "bfa18809d49ac5a039853f57a75027f683dbdf1588e33a1fded02b28a47baaad"
+    },
+    "back": {
+      "1_black.stl": "912094d4b2fac2c56517855e0db0075d498d87ba961a364c808f8a16e1bb7c3c",
+      "2_blue.stl": "1b25474fcc7953b1947b726ab932d93257e46f19d496da77a276471c7875eda9",
+      "3_white.stl": "32eb71c0452d5245880b5b4ba470836cda5470e0ece5ea6dc719a8fe6cf761fb",
+      "4_yellow.stl": "9c6d822415af8ce807a94cdf6f6a12bf53920659bd2cec8765179a1516d04054",
+      "glued/1_black.stl": "9663c2f20d9e6e40a3c40f64d5d05cf31f090cec717e740cf9b51477f89d70bf",
+      "glued/2_blue.stl": "a2430d670392826902a109fd5b59e648eb985ecc567bc3d489d6d69f8a42fa6e",
+      "glued/3_white.stl": "57a3fd9eb4debbd0dd922aeaf54fa06ea32ddae238dee7c0637aa3a63c24c0ef",
+      "glued/4_yellow.stl": "355ddb59b0c9607986968f4d671cf6a528177c1dba7307c635132b0b9dd843ec"
+    },
+    "bell_cow": {
+      "1_black.stl": "8b2210604a8e4771f4d6dfbc5363134d5c40789c4333907dadc84a33f74e8d75",
+      "glued/1_black.stl": "17b6aff3ec5743c086e4d627166c7a364408a89b15b47e4c0f60eaa38bc452f0"
+    },
+    "bell_half": {
+      "1_black.stl": "c10848c3d930907dade58dac1d538077bdb301cd9f476b6fe233629bf3261943",
+      "glued/1_black.stl": "5b2686251dc6a3986b262829c97d0072b63b944280083daaf867397eb18930b7"
+    },
+    "brace_dormer_east_north": {
+      "1_white.stl": "098caf0d3c4a5586d62ee889192e6e7f37e4912ec25a9d8e64bb682449fbfd82",
+      "glued/1_white.stl": "5e93ab43e65377aee6221e242a3d7188d9176bdd7475599d4eaa07f54d92d2f0"
+    },
+    "brace_dormer_east_south": {
+      "1_white.stl": "c52c1ea9c6daae7ff37517a437909c7dd68725ae2d43ee01cd789e674530cc36",
+      "glued/1_white.stl": "87330d7a357d9d0b7eef2bf8147fd6bef714860aed92f0d3d5e5cf5e24cf84e7"
+    },
+    "brace_dormer_west_north": {
+      "1_white.stl": "6a3517ff09f05a62ef6dbb5f59be47056d8d942c0321dfeb9b53a0d477fe4c07",
+      "glued/1_white.stl": "244f134fec8aa428a15a5e00ecbbe6f0f416f47da52fc26ebf0368d2ddb1f326"
+    },
+    "brace_dormer_west_south": {
+      "1_white.stl": "36c1a21087109b3c80e553278d57c73ec00928f76eb1796ee0aad9ae56553733",
+      "glued/1_white.stl": "dabf8682198a086429f560b266414ce5d4e643bbf3c089fc9023a128d0670465"
+    },
+    "brace_northeast": {
+      "1_white.stl": "90e4137feedc5efc21de6d229837a4c645f373bb12cef2a34da1c72af3d85cd6",
+      "glued/1_white.stl": "90b15503faf028f5d7286020390948a0cfd4b763f9321a98c847d0a64525c2e7"
+    },
+    "brace_northwest": {
+      "1_white.stl": "90e4137feedc5efc21de6d229837a4c645f373bb12cef2a34da1c72af3d85cd6",
+      "glued/1_white.stl": "b493bcf4cf0208fa272237fa620c34c8ab2d5a1d5314b059a18dea52658e3d29"
+    },
+    "brace_southeast": {
+      "1_white.stl": "90e4137feedc5efc21de6d229837a4c645f373bb12cef2a34da1c72af3d85cd6",
+      "glued/1_white.stl": "30408a1aa5bc511ee44f3f8a55263f85313c69ddce6883abca039eb9c03d8f16"
+    },
+    "brace_southwest": {
+      "1_white.stl": "90e4137feedc5efc21de6d229837a4c645f373bb12cef2a34da1c72af3d85cd6",
+      "glued/1_white.stl": "fb7db844ddcfa224db1e37f95a6c2138eea7a482558af26c236f61605caf584e"
+    },
+    "dormer_east_cheek0": {
+      "1_white.stl": "7da8fe9e00bc122e0e1c146233c6d5f7139ae59f47b3e42f7b4d8c46ec142f8b",
+      "glued/1_white.stl": "d4d0b81a02e12d146a3c480d673b8956cade5354f2bfe98504eb151def56e338"
+    },
+    "dormer_east_cheek1": {
+      "1_white.stl": "779679a47165414bbb09ab830b33d41cfb98e8359c495345f13aac19006944f1",
+      "glued/1_white.stl": "4d3f64b619116fbe660d3ea589d5db4f876e940d36bf8dab080970506d62b326"
+    },
+    "dormer_east_front": {
+      "1_blue.stl": "a0fde1443765ff6321af902db8850129c721426ae28e389c448985220225dfb0",
+      "2_white.stl": "111b10510cb9b65ef85f5255f7fdc2652c05addef7548bfa73d63743352df68e",
+      "3_yellow.stl": "538decbdb782a0cf0a51746fe9dbb56a592ee7a93b9c2f81a66edc08d90abe3b",
+      "glued/1_blue.stl": "d5e114bab6e5bf193e97bf49300c4aa8ffc81d6aee202365b33c17d8f4bc74b3",
+      "glued/2_white.stl": "02665e75f3cb107db3806eb96a42509f5e32de888415547297deb2ff82fb8570",
+      "glued/3_yellow.stl": "a260d76256cdacee45f86c28a42db17ff735aee02982985140d2b7770d0147d3"
+    },
+    "dormer_east_roof": {
+      "1_black.stl": "0e3411885de5fdba45c891ca6e9e0b45b2fe71e2bd577090ec92e5d01462fe77",
+      "2_white.stl": "331577308f5e438cadaa7dd232da9b28f1b0633b45fa827b1b2a34dfcd606c85",
+      "glued/1_black.stl": "0e3411885de5fdba45c891ca6e9e0b45b2fe71e2bd577090ec92e5d01462fe77",
+      "glued/2_white.stl": "331577308f5e438cadaa7dd232da9b28f1b0633b45fa827b1b2a34dfcd606c85"
+    },
+    "dormer_west_cheek0": {
+      "1_white.stl": "d78b631ca8d636891313d72f613a1c73ad0c2b7cd941bde5608be0c6322543fc",
+      "glued/1_white.stl": "a7ce71ef2938384e654430fca2ddada61878a796daa5054b0fd265f2d609934a"
+    },
+    "dormer_west_cheek1": {
+      "1_white.stl": "723259d65313abb35303706db07da80bbee8b1775ea00909292269438c683de5",
+      "glued/1_white.stl": "1dffb751161518faf79b145348b860a3d95173a286d7d0394a892e1d6be2a0ac"
+    },
+    "dormer_west_front": {
+      "1_blue.stl": "6044459bb4abd3876ca123884d93f295cb2f297d2e2b94de1e1157316f811406",
+      "2_white.stl": "e1de72f4b685c5f021bb93c0c54d3a52fad162ec2f27ef51ca063d3e2aef07cc",
+      "3_yellow.stl": "ca15594f3dfc89fc6b573f82ab057a347fecbf66be73e99322e7cbf5c4d7e292",
+      "glued/1_blue.stl": "28c619c38e35a4e41c303105d51d60446c4d3b5788bb21b846452b8402aa3002",
+      "glued/2_white.stl": "568a0505ed68e359f82c9ad4d40df51f331cb105d462cd31247a827d17052150",
+      "glued/3_yellow.stl": "fea47ad80b3ee93680c97a76ff7351b888fac76285ab029e16a8f4178adb8d9a"
+    },
+    "dormer_west_roof": {
+      "1_black.stl": "f5092a9e37634efecf71a5be2181336d983ac81d4d76fe016272b04d74e6f4f8",
+      "2_white.stl": "e65dfbc3251041a4875c78f6a01026f76bd41759eb797115e8bac3abd156b0b1",
+      "glued/1_black.stl": "f5092a9e37634efecf71a5be2181336d983ac81d4d76fe016272b04d74e6f4f8",
+      "glued/2_white.stl": "e65dfbc3251041a4875c78f6a01026f76bd41759eb797115e8bac3abd156b0b1"
+    },
+    "east": {
+      "1_black.stl": "6ab98bc15d58e456224eec7bad728f07c9331d0db88daaeab4802c78b6603354",
+      "2_blue.stl": "deb1847dbd78e4074c1b04e833fba637b486dff3314d3c5a8cb1bd8148dea47d",
+      "3_red.stl": "bfd4349709d4128789264e29ad649c712550e732b8063064a474e2cfcebff230",
+      "4_white.stl": "5cfa7c9b85fbe90c28471323f2d455b7b2bbfcbb55b829971cf5606769524b55",
+      "5_yellow.stl": "c3d48f6f553e84a928e3b31cdd4a71ce7d8bb5f93228c2147b33b837658d5f4f",
+      "glued/1_black.stl": "d407b26c6a4f3eb4664d427efcb78a39d616ee37b40e91a8067d812e75f861f8",
+      "glued/2_blue.stl": "43c00ed595a8d527d51195ba8bae07fa60e8bb267c0d27937608a6a8f946a18b",
+      "glued/3_red.stl": "3db8ad90f0a04db3c749bb5f4ccd917b607fec2f5282387ddb55c9aff575dbac",
+      "glued/4_white.stl": "0f0c69f93bc1f037d864146eb315cf86bdb3c1f8e0cde0fef87637989d43c64b",
+      "glued/5_yellow.stl": "cb8684db001f744151c6fd6e9b2ee960462199b60ddf624abeee5f54e45d1750"
+    },
+    "floor": {
+      "1_black.stl": "363a2fc31e8fd96ef549bcda510626bf579085f15a6ccf4f2920ac24d8b1e6bb",
+      "2_blue.stl": "992b9726298632d7bd248fa4bd01cb5a61c64a1024745e0dce6c95c14e269a5e",
+      "3_red.stl": "7f90ae63c86bdcb8ee10da1b9d342981311b6d9ad0ec055e8831aca3d2686374",
+      "4_white.stl": "212205360474ecf2f2fa5183ebbc2fd76c1aa1ab45adbb2eca32fe546427d425",
+      "5_yellow.stl": "eaf19d8a06ad419132727ec2ea89865b9ec566f25861632325f025e8a382f0a7",
+      "glued/1_black.stl": "61e5cd25dda10a1533ce38235dcd176f6d7f4f0dab0582cdf911c642ae70ec60",
+      "glued/2_blue.stl": "893d16b440fe92ee45f36ec7a85ba985d156ad8ae0db72a27a54cef848c93231",
+      "glued/3_red.stl": "c1501bd3c87602db9d674990b858ab355455a484f4659c72b0116f1555d12e48",
+      "glued/4_white.stl": "6aa0a0843608d5fbadd2fbf338a46b2b2ccfc7d0112ef29d8a84f765884bcf1c",
+      "glued/5_yellow.stl": "a03a92d2fcf3e8ae5614936658a72353c8160106f3e73f075e4a79836514ffc7"
+    },
+    "front": {
+      "1_black.stl": "ecf7f8b2aa9d47398b88dcc235efc80bd778132389837b313352e2e72203ffa9",
+      "2_blue.stl": "af7bccbbe24f5147f0633bc4ed1219232401cf6b1f5a64b14c813223abece52a",
+      "3_red.stl": "350a313184460c3ab90826d7cb05a885d8f24a8460c48e3e5cd97cfda68681e3",
+      "4_white.stl": "8bb9a2cdb2a385d44f2c3cec0f3822bf0aca789064b1406625d63199238167ec",
+      "5_yellow.stl": "43d0acc3fa28266092ced738833a5981e08c9666bce85569f98056b760eb898c",
+      "glued/1_black.stl": "0ae64077e50df839abf63d0a95fa617dd61ece4772ed136e0855d19ddec07093",
+      "glued/2_blue.stl": "454fc38f8e5573cd7ede60a75a97c2489bcae9edefd536fdb48e31e34e61eb7c",
+      "glued/3_red.stl": "1ebff1171fca6a9247938af7179cf2a2d010a67331f5e153fdbcfc11800556e5",
+      "glued/4_white.stl": "6a1e38fe3033e7b6662f578523cd96e75ce044d8fb7ea1029183911c0f1e9902",
+      "glued/5_yellow.stl": "6169de19d19cd0cf05160f3f9b5f6ed4f81df3b74e15bbe8e4022d6dd87eb228"
+    },
+    "porch": {
+      "1_black.stl": "7c9d2ee521a41cc065c0b5853d0c6c7a73401a9a95e2c31847d25a1ad033b661",
+      "2_blue.stl": "57fdb342c38f0a1408231284052f57bce20f75cc247ea5c89915bf00a701384b",
+      "3_red.stl": "f5318fad58aee51c9b40d05bcbb60b28f9942cea8f6fcbf77167b4e07d56ea0d",
+      "4_white.stl": "b5e8c3349255eaeb8bb0960cca868dbd18d227632c52d3acedb86b2f85ce7728",
+      "5_yellow.stl": "217ffd543e15816223729fd67d2948451eaea88b01d58779b9a77fc17392eabf",
+      "glued/1_black.stl": "b1cee05fc253f12e880431cc6e8c3647cddbcd0919fd2256e43de8759cb4aa5e",
+      "glued/2_blue.stl": "1e3ad8e7ab51d389d6f26e028cbc66446bd0459e40667adbba160bf87bc6c05b",
+      "glued/3_red.stl": "4e1c0a865aebece63e47ea35c36d7f17b355782dc7ef549f709c34f0761272bf",
+      "glued/4_white.stl": "e2bf83007c5ac2fada985630d03df00157d62ec4a49d6f0cefadd4905218aafc",
+      "glued/5_yellow.stl": "05d8491b8ff1b932314c3645c9931a7e6d00e0eb498502879591c3f74408ba13"
+    },
+    "ridge_north": {
+      "1_black.stl": "17a34ab0a9eb16baf4aeea3fb7a9bc50d2c05c8606f4f16d27b9263c08f17ce1",
+      "2_red.stl": "b558014d7f5110346a847d114eae09d4eaa711d5b3e9948263334364aa39c33d",
+      "3_yellow.stl": "cfddfd7baf18c54bec9594ff85cab4543c1695c2b1f24cd198a8b775b993b78f",
+      "glued/1_black.stl": "0b4cd9ab43b75888a59ea8da4353df3904b1756972bcb071fcbb362559905674",
+      "glued/2_red.stl": "b24067fa0c99abd3139e09a2379d8478337f7a3a544fe1ee5a279d2907c8ed56",
+      "glued/3_yellow.stl": "06ab4c620c790516c842e7874bf3c91d836a596f9d0c144e650971c4d62687ed"
+    },
+    "ridge_south": {
+      "1_black.stl": "bbad3949dd15708858a070df71472a5811c21a4521360402f0dd625ed19eecce",
+      "2_red.stl": "882d30ea1b611a292b43174712fd2af03f3e6daea3b98ba6358ea0e2b5670155",
+      "3_yellow.stl": "5154f1bbffc10c1fe57d33a995f345b36c050db2858acf078a3a1cf6fe8e3520",
+      "glued/1_black.stl": "1572a7d5c5cc752b423c8f66bccc49933e3acf499607d3dfc98386f413bef825",
+      "glued/2_red.stl": "1f0414e7764eb4a0cb0f517f17ce710b7be04483bc7f7aeafca3cd2f69f8d9c1",
+      "glued/3_yellow.stl": "0399c046bd495ac4467a84f7b8446a9e3ccfb57e73c9da712123d3eac2fee69d"
+    },
+    "roof_east": {
+      "1_black.stl": "702a794f3c660a64c8a1000edd460d72c648afb22833df8c347544a2bc28e2c4",
+      "2_white.stl": "9b68eeb39e10428dce65c4344df4796fe4c864304773ec4e5450994c063e1a6c",
+      "glued/1_black.stl": "d87453896dfe36d9bd22c4573131f39e03267450413dfc06b27506556d85340a",
+      "glued/2_white.stl": "48e99f5632c66e45e0a2bfabad323d4cf6c94957a601a9eb76d637d1bd5f832f"
+    },
+    "roof_west": {
+      "1_black.stl": "8f56dfb1bde82e97ffef20eb79601e2a1f8ddf0ec4d817084b58a7912343d37b",
+      "2_white.stl": "7ced5e1b26e0cf94d231b3dc9fe3f35954ad6219cc9b72c2f6beadf15dc3a08d",
+      "glued/1_black.stl": "497323fd0ec8a516e02e2257be33b33c585a8dd362a0f36bafefd81efc3f6ae6",
+      "glued/2_white.stl": "280fccb5b4af5cae588f10d38d9793e6d1599517b07cbb37b496bd6e28c1ed4e"
+    },
+    "west": {
+      "1_black.stl": "8494d401e8cb9fc22d0a63ca351c94c4bb3a81cef59490e18f8db380f4b5bb95",
+      "2_blue.stl": "5d3ae70705694c1ac559b1551b6904a24d37e0423cf6aa4364bc86a2a24a7f41",
+      "3_red.stl": "15d3bd65ec4693f2b31f74970b269d286c45822f017445e87711ea58c5a252d2",
+      "4_white.stl": "6a0848242aca9224a1dc79faad51ef7969264d51a8324ffaf5f4738dc0744866",
+      "5_yellow.stl": "78f9c31ee084962c40d3bcdc715d8c732ecc4ad8ff0c1ea7c22983e2f6940737",
+      "glued/1_black.stl": "1a0bb8d2245339a41527ae0ad574fc8730bfb78430ad6705947bf9972db7ef57",
+      "glued/2_blue.stl": "8fe18148af13b76589b70c833739dfae1134df1f8650b322a3667b768c2e0430",
+      "glued/3_red.stl": "6c3a4bd944c927baf5c43969a785029ed490d516f1a451c5a590dbe8bd783f4a",
+      "glued/4_white.stl": "fd6d2db92901b8f9cab478f0291fd832f85160448fca7ef228637819d3a5e8ab",
+      "glued/5_yellow.stl": "5fd0f46a56622a37e4147f2d84f9bdf5f15db04c725a88cb78fd1c135a44be24"
+    }
+  },
+  "gaps": [
+    {
+      "part": "bell_cow",
+      "cells": 84,
+      "area_mm2": 0.84,
+      "local_bounds_mm": [
+        [
+          -1.0,
+          1.1
+        ],
+        [
+          0.4,
+          1.8
+        ]
+      ],
+      "mask_sha256": "142a4cd1e0ad405b5f3b45b6e3f4b030caac747138018e5ddff0c2a749631309",
+      "expected": true,
+      "reason": "Decorative opening in the cow and bracket silhouette."
+    },
+    {
+      "part": "bell_cow",
+      "cells": 2,
+      "area_mm2": 0.02,
+      "local_bounds_mm": [
+        [
+          -0.9,
+          0.6
+        ],
+        [
+          -0.7,
+          0.7
+        ]
+      ],
+      "mask_sha256": "9d34149fbd1fe777eb238799054c8cbfbce372255f219f8740838def9bfd02db",
+      "expected": true,
+      "reason": "Decorative opening in the cow and bracket silhouette."
+    },
+    {
+      "part": "bell_cow",
+      "cells": 1,
+      "area_mm2": 0.01,
+      "local_bounds_mm": [
+        [
+          -0.5,
+          0.6
+        ],
+        [
+          -0.4,
+          0.7
+        ]
+      ],
+      "mask_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "expected": true,
+      "reason": "Decorative opening in the cow and bracket silhouette."
+    },
+    {
+      "part": "bell_cow",
+      "cells": 68,
+      "area_mm2": 0.68,
+      "local_bounds_mm": [
+        [
+          0.6,
+          -0.2
+        ],
+        [
+          2.1,
+          0.7
+        ]
+      ],
+      "mask_sha256": "cb08d3b2e5a8cbd5ab5e0671507addd798753cc32ecd3e744b7a538fbaad3c85",
+      "expected": true,
+      "reason": "Decorative opening in the cow and bracket silhouette."
+    },
+    {
+      "part": "bell_cow",
+      "cells": 23,
+      "area_mm2": 0.23,
+      "local_bounds_mm": [
+        [
+          0.8,
+          1.1
+        ],
+        [
+          1.1,
+          2.3
+        ]
+      ],
+      "mask_sha256": "fd9af69327b0ea929edf4899c51387a9a63efcd51936a3c2305f99ac193196a3",
+      "expected": true,
+      "reason": "Decorative opening in the cow and bracket silhouette."
+    },
+    {
+      "part": "bell_cow",
+      "cells": 39,
+      "area_mm2": 0.39,
+      "local_bounds_mm": [
+        [
+          1.3,
+          -1.4
+        ],
+        [
+          2.0,
+          -0.7
+        ]
+      ],
+      "mask_sha256": "f37bb8d65c619442abfedc32ef0de590c513a52be3030db47d2dfd7e9f6574df",
+      "expected": true,
+      "reason": "Decorative opening in the cow and bracket silhouette."
+    },
+    {
+      "part": "bell_cow",
+      "cells": 27,
+      "area_mm2": 0.27,
+      "local_bounds_mm": [
+        [
+          1.5,
+          1.2
+        ],
+        [
+          2.1,
+          1.8
+        ]
+      ],
+      "mask_sha256": "bbcc807610d21c7ecb353c7761c0602a448351bc10615b0028c1adba994af1dc",
+      "expected": true,
+      "reason": "Decorative opening in the cow and bracket silhouette."
+    },
+    {
+      "part": "front",
+      "cells": 32103,
+      "area_mm2": 321.03,
+      "local_bounds_mm": [
+        [
+          32.8,
+          0.8
+        ],
+        [
+          47.5,
+          30.5
+        ]
+      ],
+      "mask_sha256": "88c0228e297178ebd9a3e267d3141403e20be99318abd2b1928a2a5cc5bc66bd",
+      "expected": true,
+      "reason": "Entrance opening fully covered in projection by the separate recessed porch panel."
+    },
+    {
+      "part": "ridge_north",
+      "cells": 4997,
+      "area_mm2": 49.97,
+      "local_bounds_mm": [
+        [
+          -43.7,
+          84.8
+        ],
+        [
+          -35.7,
+          93.9
+        ]
+      ],
+      "mask_sha256": "bd3c7c73434ea827757d02b1438d5718363a27960fd817ecf1bf89e7a33103e1",
+      "expected": true,
+      "reason": "Teardrop hanging hole in the flat printed ridge-and-hanger half."
+    },
+    {
+      "part": "ridge_south",
+      "cells": 4997,
+      "area_mm2": 49.97,
+      "local_bounds_mm": [
+        [
+          35.7,
+          84.8
+        ],
+        [
+          43.7,
+          93.9
+        ]
+      ],
+      "mask_sha256": "078717bc17324a68c9250f478c65067c1dcd2157637e5461b290458eca41d5fa",
+      "expected": true,
+      "reason": "Teardrop hanging hole in the flat printed ridge-and-hanger half."
+    },
+    {
+      "part": "roof_east",
+      "cells": 25186,
+      "area_mm2": 251.86,
+      "local_bounds_mm": [
+        [
+          12.4,
+          29.7
+        ],
+        [
+          91.9,
+          33.0
+        ]
+      ],
+      "mask_sha256": "3fd85d5cdc8c5cd76fd93c862b5b90909420b0ba3f40fe64af3124dd01ba4b68",
+      "expected": true,
+      "reason": "Seat opening fully covered by the assembled dormer; projected coverage checked against the exported meshes."
+    },
+    {
+      "part": "roof_west",
+      "cells": 24198,
+      "area_mm2": 241.98,
+      "local_bounds_mm": [
+        [
+          -91.9,
+          29.7
+        ],
+        [
+          -12.4,
+          32.9
+        ]
+      ],
+      "mask_sha256": "4d8f18ea01026666963c91a4fa4d8ecc5189ed6e3ea411f3a50eefeaf109504c",
+      "expected": true,
+      "reason": "Seat opening fully covered by the assembled dormer; projected coverage checked against the exported meshes."
+    },
+    {
+      "part": "roof_west",
+      "cells": 4,
+      "area_mm2": 0.04,
+      "local_bounds_mm": [
+        [
+          -72.4,
+          29.7
+        ],
+        [
+          -72.1,
+          29.9
+        ]
+      ],
+      "mask_sha256": "402612a00c625cb6d5d4b2c395dddd435664b67cfb5c910c6c0323fbf3c6186a",
+      "expected": true,
+      "reason": "Seat opening fully covered by the assembled dormer; projected coverage checked against the exported meshes."
+    },
+    {
+      "part": "roof_west",
+      "cells": 1970,
+      "area_mm2": 19.7,
+      "local_bounds_mm": [
+        [
+          -11.2,
+          6.6
+        ],
+        [
+          -6.6,
+          11.4
+        ]
+      ],
+      "mask_sha256": "cdaba2f4ecf519d6bbdad2a74f711b08ca7f802ae63ad0f20211bb2b9ac38d0e",
+      "expected": true,
+      "reason": "Chimney boot opening with intentional 0.15 mm fitting clearance."
+    }
+  ],
+  "missing_expected_gaps": [],
+  "overlaps": []
+}

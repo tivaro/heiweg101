@@ -1,0 +1,361 @@
+{
+  "copies": 1,
+  "parts_per_house": 29,
+  "side_spool": "black",
+  "nozzle": "0.2",
+  "plates": [
+    {
+      "plate": 1,
+      "parts": [
+        {
+          "panel": "floor",
+          "house": 1,
+          "x": 31.0,
+          "y": 6.0,
+          "width": 86.49999690055847,
+          "height": 102.60000309348106,
+          "rotate": false
+        },
+        {
+          "panel": "roof_east",
+          "house": 1,
+          "x": 123.49999690055847,
+          "y": 6.0,
+          "width": 105.29999995231628,
+          "height": 60.099998474121094,
+          "rotate": false
+        },
+        {
+          "panel": "roof_west",
+          "house": 1,
+          "x": 123.49999690055847,
+          "y": 72.0999984741211,
+          "width": 105.29999995231628,
+          "height": 60.099998474121094,
+          "rotate": false
+        },
+        {
+          "panel": "back",
+          "house": 1,
+          "x": 234.79999685287476,
+          "y": 6.0,
+          "width": 79.59999848008155,
+          "height": 78.00000305473804,
+          "rotate": false
+        },
+        {
+          "panel": "front",
+          "house": 1,
+          "x": 234.79999685287476,
+          "y": 90.00000305473804,
+          "width": 79.79999849200249,
+          "height": 75.0999984741211,
+          "rotate": false
+        },
+        {
+          "panel": "east",
+          "house": 1,
+          "x": 31.0,
+          "y": 171.10000152885914,
+          "width": 100.10000152885914,
+          "height": 35.20000076293945,
+          "rotate": false
+        },
+        {
+          "panel": "west",
+          "house": 1,
+          "x": 31.0,
+          "y": 212.3000022917986,
+          "width": 35.20000076293945,
+          "height": 100.10000152885914,
+          "rotate": true
+        },
+        {
+          "panel": "dormer_east_roof",
+          "house": 1,
+          "x": 31.0,
+          "y": 138.1999969482422,
+          "width": 79.50000190734863,
+          "height": 21.300003051757812,
+          "rotate": true
+        },
+        {
+          "panel": "dormer_west_roof",
+          "house": 1,
+          "x": 116.50000190734863,
+          "y": 138.1999969482422,
+          "width": 79.50000190734863,
+          "height": 21.299999237060547,
+          "rotate": true
+        },
+        {
+          "panel": "dormer_west_front",
+          "house": 1,
+          "x": 31.0,
+          "y": 114.60000309348106,
+          "width": 76.0,
+          "height": 16.400001525878906,
+          "rotate": false
+        },
+        {
+          "panel": "dormer_east_front",
+          "house": 1,
+          "x": 202.00000381469727,
+          "y": 138.1999969482422,
+          "width": 16.200000762939453,
+          "height": 76.0,
+          "rotate": true
+        },
+        {
+          "panel": "porch",
+          "house": 1,
+          "x": 224.20000457763672,
+          "y": 171.10000152885914,
+          "width": 15.299999237060547,
+          "height": 31.299999237060547,
+          "rotate": false
+        },
+        {
+          "panel": "dormer_east_cheek0",
+          "house": 1,
+          "x": 245.50000381469727,
+          "y": 171.10000152885914,
+          "width": 19.400001525878906,
+          "height": 19.900000000000006,
+          "rotate": true
+        },
+        {
+          "panel": "dormer_west_cheek1",
+          "house": 1,
+          "x": 270.9000053405762,
+          "y": 171.10000152885914,
+          "width": 19.400001525878906,
+          "height": 19.900000000000006,
+          "rotate": true
+        },
+        {
+          "panel": "dormer_east_cheek1",
+          "house": 1,
+          "x": 296.3000068664551,
+          "y": 171.10000152885914,
+          "width": 19.899999618530273,
+          "height": 19.400001525878906,
+          "rotate": false
+        },
+        {
+          "panel": "dormer_west_cheek0",
+          "house": 1,
+          "x": 137.10000152885914,
+          "y": 165.49999618530273,
+          "width": 19.899999618530273,
+          "height": 19.400001525878906,
+          "rotate": false
+        },
+        {
+          "panel": "ridge_north",
+          "house": 1,
+          "x": 163.0000011473894,
+          "y": 165.49999618530273,
+          "width": 25.399993896484375,
+          "height": 13.799999237060547,
+          "rotate": true
+        },
+        {
+          "panel": "ridge_south",
+          "house": 1,
+          "x": 163.0000011473894,
+          "y": 185.29999542236328,
+          "width": 25.399993896484375,
+          "height": 13.799999237060547,
+          "rotate": true
+        },
+        {
+          "panel": "brace_northeast",
+          "house": 1,
+          "x": 224.20000457763672,
+          "y": 208.40000076591969,
+          "width": 3.0,
+          "height": 32.0,
+          "rotate": false
+        },
+        {
+          "panel": "brace_northwest",
+          "house": 1,
+          "x": 245.50000381469727,
+          "y": 197.00000152885914,
+          "width": 32.0,
+          "height": 3.0,
+          "rotate": true
+        },
+        {
+          "panel": "brace_southeast",
+          "house": 1,
+          "x": 283.50000381469727,
+          "y": 197.00000152885914,
+          "width": 32.0,
+          "height": 3.0,
+          "rotate": true
+        },
+        {
+          "panel": "brace_southwest",
+          "house": 1,
+          "x": 137.10000152885914,
+          "y": 190.89999771118164,
+          "width": 3.0,
+          "height": 32.0,
+          "rotate": false
+        },
+        {
+          "panel": "bell_cow",
+          "house": 1,
+          "x": 146.10000152885914,
+          "y": 190.89999771118164,
+          "width": 6.200000047683716,
+          "height": 5.8999998569488525,
+          "rotate": false
+        },
+        {
+          "panel": "brace_dormer_east_north",
+          "house": 1,
+          "x": 245.50000381469727,
+          "y": 206.00000152885914,
+          "width": 12.800000190734863,
+          "height": 2.0,
+          "rotate": true
+        },
+        {
+          "panel": "brace_dormer_east_south",
+          "house": 1,
+          "x": 264.30000400543213,
+          "y": 206.00000152885914,
+          "width": 12.800000190734863,
+          "height": 2.0,
+          "rotate": true
+        },
+        {
+          "panel": "brace_dormer_west_north",
+          "house": 1,
+          "x": 283.100004196167,
+          "y": 206.00000152885914,
+          "width": 12.800000190734863,
+          "height": 2.0,
+          "rotate": true
+        },
+        {
+          "panel": "brace_dormer_west_south",
+          "house": 1,
+          "x": 301.90000438690186,
+          "y": 206.00000152885914,
+          "width": 12.800000190734863,
+          "height": 2.0,
+          "rotate": true
+        },
+        {
+          "panel": "accessories_1",
+          "house": 1,
+          "x": 113.0,
+          "y": 114.60000309348106,
+          "width": 4.40000057220459,
+          "height": 3.8999996185302734,
+          "rotate": true
+        },
+        {
+          "panel": "bell_half",
+          "house": 1,
+          "x": 113.0,
+          "y": 124.50000271201134,
+          "width": 2.8000000715255737,
+          "height": 2.5,
+          "rotate": false
+        }
+      ],
+      "seconds": 100855.203125,
+      "model_grams": 81.03555691242218,
+      "total_grams": 167.5609540939331,
+      "filament_changes": 138,
+      "layers": null,
+      "source_volume_mm3": 74250.28554176688,
+      "warnings": [],
+      "filaments": [
+        {
+          "color": "black",
+          "model_grams": 6.441805839538574,
+          "total_grams": 16.848514556884766
+        },
+        {
+          "color": "blue",
+          "model_grams": 1.6455374956130981,
+          "total_grams": 12.560551643371582
+        },
+        {
+          "color": "red",
+          "model_grams": 7.736681938171387,
+          "total_grams": 19.455047607421875
+        },
+        {
+          "color": "white",
+          "model_grams": 60.681522369384766,
+          "total_grams": 101.88396453857422
+        },
+        {
+          "color": "yellow",
+          "model_grams": 4.5300092697143555,
+          "total_grams": 16.812875747680664
+        }
+      ],
+      "side_spool": "black"
+    }
+  ],
+  "seconds": 100855.203125,
+  "total_grams": 167.5609540939331,
+  "model_grams": 81.03555691242218,
+  "filaments": [
+    {
+      "color": "black",
+      "total_grams": 16.848514556884766
+    },
+    {
+      "color": "white",
+      "total_grams": 101.88396453857422
+    },
+    {
+      "color": "red",
+      "total_grams": 19.455047607421875
+    },
+    {
+      "color": "yellow",
+      "total_grams": 16.812875747680664
+    },
+    {
+      "color": "blue",
+      "total_grams": 12.560551643371582
+    }
+  ],
+  "spool_options": [
+    {
+      "color": "black",
+      "seconds": 100855.203125,
+      "total_grams": 167.5609540939331
+    },
+    {
+      "color": "white",
+      "seconds": 102414.0546875,
+      "total_grams": 170.14350700378418
+    },
+    {
+      "color": "red",
+      "seconds": 158302.484375,
+      "total_grams": 278.3994388580322
+    },
+    {
+      "color": "blue",
+      "seconds": 159758.109375,
+      "total_grams": 282.1434712409973
+    },
+    {
+      "color": "yellow",
+      "seconds": 159922.140625,
+      "total_grams": 283.1596932411194
+    }
+  ]
+}

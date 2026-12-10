@@ -1,0 +1,97 @@
+[
+  {
+    "panel": "back",
+    "flush_edges": 361,
+    "bed_colors": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "panel": "dormer_east_cheek0",
+    "flush_edges": 0,
+    "bed_colors": [
+      "white"
+    ]
+  },
+  {
+    "panel": "dormer_east_cheek1",
+    "flush_edges": 0,
+    "bed_colors": [
+      "white"
+    ]
+  },
+  {
+    "panel": "dormer_east_front",
+    "flush_edges": 0,
+    "bed_colors": [
+      "white"
+    ]
+  },
+  {
+    "panel": "dormer_west_cheek0",
+    "flush_edges": 0,
+    "bed_colors": [
+      "white"
+    ]
+  },
+  {
+    "panel": "dormer_west_cheek1",
+    "flush_edges": 0,
+    "bed_colors": [
+      "white"
+    ]
+  },
+  {
+    "panel": "dormer_west_front",
+    "flush_edges": 0,
+    "bed_colors": [
+      "white"
+    ]
+  },
+  {
+    "panel": "east",
+    "flush_edges": 907,
+    "bed_colors": [
+      "white"
+    ]
+  },
+  {
+    "panel": "floor",
+    "flush_edges": 1743,
+    "bed_colors": [
+      "black",
+      "blue",
+      "red",
+      "white"
+    ]
+  },
+  {
+    "panel": "front",
+    "flush_edges": 1115,
+    "bed_colors": [
+      "white"
+    ]
+  },
+  {
+    "panel": "roof_east",
+    "flush_edges": 0,
+    "bed_colors": [
+      "white"
+    ]
+  },
+  {
+    "panel": "roof_west",
+    "flush_edges": 0,
+    "bed_colors": [
+      "white"
+    ]
+  },
+  {
+    "panel": "west",
+    "flush_edges": 406,
+    "bed_colors": [
+      "white"
+    ]
+  }
+]

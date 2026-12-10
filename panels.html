@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heiweg 101 · Layered panels</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f0eb;color:#262b2b;font:16px/1.55 system-ui}main{max-width:1140px;margin:auto;padding:36px 24px 70px}a{color:#174a70}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}h1{font-size:36px;letter-spacing:-1px;margin:28px 0 8px}h2{font-size:23px;margin:38px 0 12px}p{max-width:850px}.muted,figcaption{color:#596160;font-size:14px}.facts{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.facts span{border:1px solid #bfc7c1;padding:8px 13px;border-radius:5px;background:#fff}figure{margin:0}img{display:block;width:100%;border-radius:6px}figcaption{margin-top:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.card{background:#fff;border:1px solid #d5d9d3;padding:20px;border-radius:8px}.downloads{display:flex;gap:12px;flex-wrap:wrap}.button{padding:10px 16px;background:#174a70;color:#fff;border-radius:5px;text-decoration:none}.button.secondary{background:#fff;color:#174a70;border:1px solid #174a70}select,input,button{font:inherit}select{padding:7px;width:100%;margin:8px 0 18px}input[type=range]{width:100%}#layerImage{object-fit:contain;max-height:470px;border:1px solid #e0e3dc;background:#ebe9e4}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid #e1e3de;padding:7px 10px}.swatch{display:inline-block;width:12px;height:12px;border:1px solid #777;border-radius:50%;margin-right:6px}.notice{border-left:3px solid #174a70;padding:8px 15px;background:#e9eef0}summary{cursor:pointer}code{font-size:13px}@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:22px 16px}h1{font-size:29px}}
+#houseViewer{display:block;width:100%;height:720px;height:min(78vh,850px);min-height:500px;border:1px solid #bfc7c1;border-radius:8px;background:#eee}.viewer-link{margin:8px 0 24px}
+.batch-options,.layout-options{display:flex;gap:8px;margin:18px 0}.batch-options button,.layout-options button{padding:9px 18px;border:1px solid #adbcb8;border-radius:5px;background:white;cursor:pointer}.batch-options button[aria-pressed=true],.layout-options button[aria-pressed=true]{background:#174a70;color:white;border-color:#174a70}.batch-table{overflow-x:auto}.plate-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:24px}.plate-list h3{margin:0 0 8px}.plate-list ol{padding-left:28px;font-size:13px;columns:2;column-gap:28px}.plate-list li{break-inside:avoid;margin-bottom:4px}.plate-list a{display:inline-block;margin-top:10px}#batchSummary{font-size:20px;font-weight:600}.house-key[hidden]{display:none}.house-key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:12px 0}.house-key i{display:inline-block;width:12px;height:12px;margin-right:6px;border:1px solid #556b68}.plate-list .card{padding:16px;max-width:560px;width:100%}
+@media(max-width:700px){.batch-options{display:grid;grid-template-columns:repeat(2,1fr)}}
+.print-schedule{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:18px 0}.print-schedule label{display:grid;gap:5px;font-size:14px}.print-schedule input,.print-schedule button{padding:8px;border:1px solid #adbcb8;border-radius:5px;background:white;font:inherit}.print-schedule input[type=number]{width:100px}.spool-grid{display:flex;gap:10px;flex-wrap:wrap}.spool{background:white;border:1px solid #c4cfca;border-radius:6px;padding:12px;min-width:140px;flex:1}.spool.external{border:2px solid #174a70}.spool strong,.spool small{display:block}.spool small{color:#596160}.plate-eta{color:#174a70;font-size:14px;font-weight:600}.spool-color{text-transform:capitalize}
+</style></head><body><main>
+<nav><a href="index.html?mode=glued&dims=0">Rotate the assembled house</a><a href="index.html?mode=glued&explode=35&dims=0">Exploded assembly</a><a href="assembly-check.html">Assembly fit report</a></nav>
+<h1>Heiweg 101, built up in layers</h1>
+<p>Flat wall backs. A brown floor with a mostly white perimeter. Raised brickwork and details. The tap, fountain, light and downpipes print with their walls. The cow bell is a two-piece glue-on detail. Brick courses run horizontally, with real relief in the stucco and roof tiles. The eaves have a stepped cornice with one angled dogtooth course and recessed mortar.</p>
+<div class="facts"><span><b>19</b> shell parts + <b>2</b> bell pieces + <b>8</b> optional glue braces</span><span><b>1:101</b> scale</span><span><b>0.1 mm</b> layers · 0.4 or 0.2 mm nozzle</span><span><b>Shallow relief</b> for small details</span></div>
+<iframe id="houseViewer" src="index.html?mode=glued&amp;dims=0" title="Interactive 3D house viewer with rotation, zoom, view controls and exploded assembly" allow="fullscreen" allowfullscreen></iframe>
+<p class="viewer-link">Drag to rotate · scroll to zoom · use the Exploded slider to separate the panels. The dormers lift clear of the roof; the printed floor separates below the walls. <a href="index.html?mode=glued&amp;dims=0">Open the full-screen 3D viewer</a></p>
+
+<section id="print-plans">
+<h2>Plan a Bambu H2D print</h2>
+<div class="batch-options" role="group" aria-label="Nozzle"><button data-nozzle="0.4" aria-pressed="true">0.4 mm nozzle</button><button data-nozzle="0.2" aria-pressed="false">0.2 mm nozzle</button></div>
+<p id="nozzleNote" class="muted"></p>
+<p>Choose 1–4 complete houses. Each kit includes all 19 shell parts, two bell pieces, and eight optional glue braces. Parts lie in their print orientation, with 6 mm between bounding footprints and a reserved purge-tower area.</p>
+<div class="batch-table"><table><thead><tr><th>Houses</th><th>Plates</th><th>Estimated total</th><th>Per house</th><th>Filament incl. purge</th></tr></thead><tbody id="batchComparison"></tbody></table></div>
+<div class="batch-options" role="group" aria-label="Number of houses"><button data-copies="1" aria-pressed="true">1 house</button><button data-copies="2" aria-pressed="false">2 houses</button><button data-copies="3" aria-pressed="false">3 houses</button><button data-copies="4" aria-pressed="false">4 houses</button></div>
+<div class="print-schedule"><label>Start printing<input id="printStart" type="datetime-local"></label><button id="startNow" type="button">Start now</button><label>Between plates (min)<input id="platePause" type="number" min="0" max="1440" step="1" value="15"></label></div>
+<p id="batchEta" aria-live="polite"></p><p id="etaAssumptions" class="muted"></p>
+<p id="batchSummary" aria-live="polite">Loading sliced print plans…</p>
+<h3>Filament needed by color</h3>
+<p class="muted">Totals include purge and the optional glue braces for the selected number of houses. The brick filament is Bambu PLA Matte Terracotta (#B15533), named “red” in the part files. Re-slice with your actual filament profiles before printing; the estimates below use PLA Matte for Terracotta, Dark Blue and Ivory White; PLA Basic for Yellow and Black.</p>
+<div class="batch-table"><table><thead><tr><th>Color</th><th>In the parts</th><th>Purge and other use</th><th>Total needed</th></tr></thead><tbody id="filamentAmounts"></tbody></table></div>
+<div class="downloads"><a id="batchDownload" class="button" hidden download>Download Bambu projects</a></div>
+<p>Chosen rolls: <b>PLA Matte Terracotta (11203)</b>, <b>PLA Matte Dark Blue (11602)</b>, <b>PLA Matte Ivory White (11100)</b>, <b>PLA Basic Yellow (10400)</b>, and <b>PLA Basic Black (10101)</b>. The project profiles match these finishes. Buy refills only if you have compatible reusable spools.</p>
+<h3>Where to load each roll</h3><p id="spoolSummary"></p><div id="spoolLayout" class="spool-grid"></div><p class="muted">One external spool on the left nozzle; one four-slot AMS on the right. Suggested AMS slot order is flexible—match by color. If your tubes are connected the other way around, swap the nozzle assignments and re-slice. The projects use Custom/Manual grouping. <a href="https://csm.bblcdn.com/hub/4668d0ca43994ff3bff4b37f1a65c2e7.pdf#page=75">Bambu nozzle-grouping guide</a>.</p><details><summary>Compare fixed side-spool choices for the whole batch</summary><table><thead><tr><th>Side spool</th><th>Print time</th><th>Total filament</th></tr></thead><tbody id="spoolComparison"></tbody></table></details>
+<div class="layout-options" role="group" aria-label="Layout display"><button data-layout="houses" aria-pressed="false">House colors</button><button data-layout="preview" aria-pressed="true">Part previews</button></div>
+<p id="layoutCaption" class="muted"></p><div id="houseKey" class="house-key"></div><div id="plateLayouts" class="plate-list"></div>
+<p class="muted"><span id="sliceProfile">Bambu Studio 2.9.1 · H2D · 0.4 mm nozzles · PLA Matte + PLA Basic · 0.1 mm layers, 0.2 mm first layer · supports off.</span> Times come from slicing each proposed plate and include preparation, travel, purging and color changes. Allow extra time for cooling, plate changes and gluing. Open each 3MF, assign the five colors to your actual spools/nozzles and re-slice before printing. House-color diagrams show bounding footprints; part previews show model geometry. Neither shows toolpaths. The dashed bed area is the H2D’s <a href="https://cdn1.bambulab.com/documentation/h2d/en/H2D_Laser_Full_Combo_20250305.pdf">300 × 320 mm shared nozzle area</a>.</p>
+</section>
+
+<h2>Watch a panel build up</h2>
+<p>The backing finishes before the relief starts. Red and yellow stones share one face height; other large surfaces retain their color bands; windows, tiles, anchors and sills use shallow local layers to preserve their shape. These details intentionally share print layers with other colors. The lamp and fountain retain their own profiles and materials, without intermediate facade colors. The fountain has a rounded basin and raised rim; the downpipes keep their round profiles and the basement grille its raised bars.</p>
+<div class="grid card"><figure><img id="layerImage" alt="Cumulative geometry through the selected print layer"><figcaption>Exact voxel geometry through the selected layer; shows the actual geometry and active filaments, including the small-detail exceptions.</figcaption></figure><div>
+<label for="panel">Panel</label><select id="panel"><option value="front">Front · brickwork, gable trim and raised 101</option><option value="east">East · fountain, tap, light and bell mounting holes</option><option value="back">Rear · stucco and windows</option><option value="west">West · brickwork and basement window</option><option value="floor">Underside · floor plan</option><option value="roof_east">Roof · tiled face</option><option value="dormer_west_front">Dormer · siding and windows</option></select>
+<label for="layer" id="layerLabel">Print layer</label><input id="layer" type="range" min="1" value="1"><p id="active"></p><p id="backing" class="muted"></p>
+<p><b>Join at the back.</b> Brick faces continue to the corners; the backing bevel stays hidden. Four inside corner braces and four smaller dormer braces each have three broad, square glue pads. Print each brace on its long flat leg. Glue the large braces to the wall backs and floor to hold the corners square, then fit the entrance recess, dormers and roof. In exploded view the entrance pulls inward while the front wall moves outward.</p><p class="muted">Joint fit still needs a physical trial print. The braces use 0.15 mm nominal glue clearance, not a press fit. Dry-fit before gluing.</p>
+</div></div>
+<h2>Clean corners, hidden glue braces</h2>
+<div class="grid"><figure><img src="iteration2/corner.png" alt="Brick faces meet cleanly at the corner, beside an almost flush white stucco band"><figcaption>The brick faces reach the seam. The white stucco band keeps a shallow grain: its base is one print layer above the bricks, and its bumps are two layers above.</figcaption></figure><figure><img src="iteration2/brace.png" alt="Inside corner brace with three pairs of square glue pads"><figcaption>Three glue pads per side keep each corner square. Four large braces support the walls; four short braces support the dormers.</figcaption></figure></div>
+<h2>Printed material preview</h2>
+<figure><img src="iteration2/house.png" alt="Revised house assembled from the actual print meshes"><figcaption>Actual exported geometry with 0.1 mm layer lines, 0.4 mm extrusion texture, subtle surface variation and softly rounded highlights. Texture follows each panel’s print direction. The shading approximates PLA; it is not a toolpath simulation and does not change the parts’ fit.</figcaption></figure>
+<h2>Small details without bulky color stacks</h2>
+<p>Black anchors sit directly on the brickwork. Blue tiles rise just 0.2 mm above their white backing. Window frames and glazing use shallow local steps, with centered side-window bars and solid blue frames and glazing bars. The sills are white throughout and sit close to the window frames.</p>
+<figure><img src="iteration2/dormer.png" alt="Dormer panel with shallow window relief and solid blue glazing bars"></figure>
+<h2>Features stay with their side</h2>
+<div class="grid"><figure><img src="iteration2/east.png" alt="East wall with integrated fountain and light, plus two bell mounting holes"><figcaption>East wall: light, tap and fountain print with the wall. Two small holes locate the separate cow bell.</figcaption></figure><figure><img src="iteration2/front.png" alt="Front panel with horizontal brickwork and integrated roof-edge trim"><figcaption>Front: correct horizontal bed joints, level red and yellow brick faces, integrated gable trim and white digits above the blue number tile.</figcaption></figure><figure><img src="iteration2/back.png" alt="Rear panel with textured white stucco"><figcaption>Rear: continuous stucco across the entire facade, including the base and the areas above the doors. Its bed face is flat white.</figcaption></figure><figure><img src="iteration2/floor.png" alt="Floor plan built as raised layers over a solid red backing"><figcaption>Underside: open letter shapes and clean white/yellow lettering on Terracotta, with a mostly white outer edge to match the walls. Blue stairs and door lines are blue throughout. The Bambu projects use Arachne walls for this part to retain the small strokes; use that setting when importing the floor STLs too. The readable face points down in the assembled house.</figcaption></figure></div>
+<h2>The porch insert includes its roof</h2>
+<figure><img src="iteration2/porch.png" alt="Separate porch insert with a high flat white ceiling above the recessed front door"><figcaption>The high, flat ceiling prints with the entrance insert and stays behind the front arch.</figcaption></figure>
+<h2>What remains separate</h2>
+<p>Four walls, two roof slopes, floor, entrance recess, two ridge-and-hanger halves, two dormers with four parts each, and the upright chimney: 19 shell parts, two black bell pieces, plus eight optional white glue braces. Print the two ridge-and-hanger halves on their flat mating faces as supplied, then glue those faces together. Gable trims are on the walls; dormer cornices and the boiler vent are on their roof caps. The entrance insert prints on its back, with its high flat ceiling and square corners growing toward the opening. The chimney prints upright with a black boot shaped like a roof tile. Its sloping top fills the matching roof opening; the perimeter leaves 0.15 mm of fitting clearance per side.</p>
+<h2>Slice checks and files</h2>
+<p id="sliceSummary">Loading the current Bambu Studio checks…</p>
+<div class="downloads"><a class="button" href="pilot_v2.zip" download>Download pilot · walls, floor, brace and bell</a><a class="button secondary" href="panels_v2.zip" download>Download complete kit + glue braces</a></div>
+<p class="muted">Each folder is one multipart object. Import its STL files together and assign colors by filename. All files share an origin and have been placed at Z=0. Print decorated face up.</p>
+<details><summary>Per-part Bambu support checks</summary><table><thead><tr><th>Part</th><th>Support blocks at 44°</th><th>Warnings</th></tr></thead><tbody id="checks"></tbody></table></details>
+<h2>Two-piece cow bell</h2>
+<p>Print both black pieces flat in the supplied orientation, without supports. The cow piece includes the bracket with a broad decorative opening, one bell half, a slim fixed clapper and two rectangular locating pins. Glue the second bell half along its flat rim, then insert the pins into the two matching wall holes. The holes have clearance for glue; dry-fit before bonding.</p>
+<div class="grid"><figure><img src="iteration2/bell_cow.png" alt="Flat cow, bracket, locating pins and first bell half"><figcaption>Cow half: the clapper and locating pins are integral, so there are no loose miniature fittings.</figcaption></figure><figure><img src="iteration2/bell_half.png" alt="Matching hollow bell half, flat seam against the print bed"><figcaption>Second half: round outside, with a hollow mouth and an internal 45-degree profile for printing without supports.</figcaption></figure></div>
+<details style="margin-top:18px"><summary>Previous panel iteration</summary><div class="grid" style="margin-top:14px"><figure><img src="expected_print/front_overview.jpg" alt="Previous front panel with filled horizontal joints"><figcaption>Previous front: the cleanup pass filled horizontal mortar grooves.</figcaption></figure><figure><img src="expected_print/glued_house.jpg" alt="Previous 30-part assembly"><figcaption>Previous assembly: 30 parts with separate wall fixtures.</figcaption></figure></div></details>
+<script>
+const $=id=>document.getElementById(id);
+const colors={white:'#f6f6f2',red:'#b15533',blue:'#042f56',black:'#161616',yellow:'#f4ee2a',orange:'#ff6a13'};
+class LayerViewer {
+show(){const i=Number($('layer').value);const row=this.info.layers[i-1];$('layerImage').src=`iteration2/layers/${$('panel').value}/${i}.png`;$('layerLabel').textContent=`Layer ${i} / ${this.info.layers.length} · ${row.height_mm.toFixed(1)} mm`;$('active').replaceChildren(...row.filaments.map(f=>{const span=document.createElement('span');const dot=document.createElement('span');dot.className='swatch';dot.style.background=colors[f];span.append(dot,`${f}  `);return span;}));}
+async load(){const panel=$('panel').value;const info=await(await fetch(`iteration2/layers/${panel}/layers.json`)).json();if(panel!==$('panel').value)return;this.info=info;$('layer').max=info.layers.length;$('layer').value=info.layers.length;$('backing').textContent=`Bed face: ${info.bed_colors.join(', ')}. Visible flush color edges: ${info.flush_edges}.`;this.show();}
+constructor(){$('panel').addEventListener('change',()=>this.load());$('layer').addEventListener('input',()=>this.show());this.load();}
+}
+new LayerViewer();
+class PrintPlanner {
+duration(seconds){const minutes=Math.round(seconds/60);return `${Math.floor(minutes/60)}h ${String(minutes%60).padStart(2,'0')}m`;}
+setStartNow(){const now=new Date();$('printStart').value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);this.updateEta();}
+updateEta(){
+if(!this.reports)return;
+const report=this.reports[this.copies-1];const start=new Date($('printStart').value).getTime();const pause=Number($('platePause').value)*60;
+if(!Number.isFinite(start)||!$('platePause').checkValidity()||$('platePause').value===''){$('batchEta').textContent='Choose a valid start time and plate-change allowance.';document.querySelectorAll('.plate-eta').forEach(p=>p.textContent='');return;}
+const format=seconds=>new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(start+seconds*1000));
+const total=report.seconds+pause*(report.plates.length-1);
+$('batchEta').textContent=`Finished around ${format(total)} · ${this.duration(total)} including plate changes`;
+$('etaAssumptions').textContent=`One printer, plates in order, ${pause/60} minutes between plates. Times shown in ${Intl.DateTimeFormat().resolvedOptions().timeZone}; estimates assume you can change plates when each finishes.`;
+let elapsed=0;
+report.plates.forEach((plate,i)=>{const begin=elapsed;elapsed+=plate.seconds;const node=document.querySelectorAll('.plate-eta')[i];if(node)node.textContent=`Start ${format(begin)} · finish ${format(elapsed)}`;elapsed+=pause;});
+}
+showSpools(report){
+const side=report.plates[0]?.side_spool||report.side_spool;
+const mixed=new Set(report.plates.map(p=>p.side_spool||report.side_spool)).size>1;
+$('spoolSummary').textContent=mixed?`Side spool by plate: ${report.plates.map(p=>`${p.plate}: ${p.side_spool||report.side_spool}`).join(' · ')}. Match each plate's assignment before printing.`:side?`${side[0].toUpperCase()+side.slice(1)} on the side spool. ${report.spool_options?.length===5?'Fastest measured assignment for these plates.':'Times and material use come from the measured plate assignments.'} Keep the same rolls loaded for every plate.`:'Calculating the side-spool comparison…';
+$('spoolLayout').replaceChildren();$('spoolComparison').replaceChildren();if(!side)return;
+const order=[side,...report.filaments.map(f=>f.color).filter(c=>c!==side)];
+for(const [i,color] of order.entries()){
+const card=document.createElement('div');card.className='spool';
+const label=document.createElement('small');const externalPlates=report.plates.filter(p=>(p.side_spool||report.side_spool)===color).map(p=>p.plate);card.classList.toggle('external',mixed?externalPlates.length>0:i===0);label.textContent=mixed?(externalPlates.length?`Side spool on plates ${externalPlates.join(', ')} · AMS otherwise`:'AMS · right nozzle'):i===0?'External side spool · left':`AMS slot ${i} · right`;
+const name=document.createElement('strong');name.className='spool-color';const swatch=document.createElement('span');swatch.className='swatch';swatch.style.background=colors[color];name.append(swatch,color);
+const amount=document.createElement('small');const filament=report.filaments.find(f=>f.color===color);amount.textContent=`≈ ${Math.ceil(filament.total_grams)} g including purge`;
+card.append(label,name,amount);$('spoolLayout').append(card);}
+for(const choice of report.spool_options||[]){const tr=document.createElement('tr');for(const value of [choice.color+(choice.color===report.side_spool?' · fastest':''),this.duration(choice.seconds),`${Math.round(choice.total_grams)} g`]){const td=document.createElement('td');td.textContent=value;tr.append(td);}$('spoolComparison').append(tr);}
+}
+show(copies){
+this.copies=copies;
+document.querySelectorAll('[data-copies]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.copies)===copies)));
+if(!this.reports)return;
+const report=this.reports[copies-1];
+this.showSpools(report);
+$('filamentAmounts').replaceChildren();
+for(const filament of report.filaments){
+const model=report.plates.reduce((sum,p)=>sum+p.filaments.filter(f=>f.color===filament.color).reduce((s,f)=>s+f.model_grams,0),0);
+const row=document.createElement('tr');
+const name=document.createElement('td');const swatch=document.createElement('span');swatch.className='swatch';swatch.style.background=colors[filament.color];name.append(swatch,filament.color==='red'?'Terracotta · brick':filament.color);row.append(name);
+for(const [i,value] of [model,Math.max(0,filament.total_grams-model),filament.total_grams].entries()){const cell=document.createElement('td');cell.textContent=i===2?`${Math.ceil(value)} g`:`${value.toFixed(1)} g`;if(i===2)cell.style.fontWeight='700';row.append(cell);}
+$('filamentAmounts').append(row);}
+const preview=this.layout==='preview';
+document.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===this.layout)));
+$('houseKey').hidden=preview;
+$('layoutCaption').textContent=preview?'Actual parts in filament colors, shown from above by Bambu Studio. Switch to House colors to identify each kit and its numbered footprints.':'Colors identify the houses; numbers match the part inventory. Switch to Part previews to see the actual shapes and filament colors.';
+$('batchSummary').textContent=`${copies} ${copies===1?'house':'houses'} · ${report.plates.length} ${report.plates.length===1?'plate':'plates'} · ${this.duration(report.seconds)} estimated${report.grouping?' · three-house batch + one house':''}`;
+$('batchDownload').hidden=false;$('batchDownload').href=`${this.base()}/houses_${copies}.zip`;$('batchDownload').textContent=`Download ${copies}-house Bambu projects`;
+const houseColors=['#b8d9df','#f1ce9b','#cfbfdf','#bed4a8'];
+$('houseKey').replaceChildren(...Array.from({length:copies},(_,i)=>{const span=document.createElement('span');const dot=document.createElement('i');dot.style.background=houseColors[i];span.append(dot,`House ${i+1}`);return span;}));
+$('plateLayouts').replaceChildren(...report.plates.map(plate=>{
+const card=document.createElement('article');card.className='card';
+const title=document.createElement('h3');title.textContent=`Plate ${plate.plate} · ${this.duration(plate.seconds)}`;
+const info=document.createElement('p');info.className='muted';info.textContent=`${plate.parts.length} parts · ${Math.round(plate.total_grams)} g including purge · ${plate.filament_changes} color changes · ${plate.side_spool||report.side_spool} side spool`;
+const img=document.createElement('img');img.src=`${this.base()}/houses_${copies}/plate_${plate.plate}.${preview?'png':'svg'}`;img.alt=preview?`Bambu Studio top view of the actual parts on plate ${plate.plate}`:`Numbered layout for plate ${plate.plate}, ${copies} houses`;img.style.aspectRatio='370 / 350';img.style.objectFit='contain';img.style.background=preview?'#c3ced0':'#e3e4dd';
+const link=document.createElement('a');link.href=`${this.base()}/houses_${copies}/plate_${plate.plate}.3mf`;link.download='';link.textContent='Open this plate in Bambu Studio';
+const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent=preview?'Part inventory':'Numbered parts';const list=document.createElement('ol');
+for(const part of plate.parts){const li=document.createElement('li');li.textContent=`H${part.house} · ${part.panel==='accessories_1'?'chimney':part.panel.replaceAll('_',' ')}`;list.append(li);}details.append(summary,list);
+const eta=document.createElement('p');eta.className='plate-eta';card.append(title,eta,info,img,link,details);
+if(plate.warnings.length){const warning=document.createElement('p');warning.className='notice muted';warning.textContent=`Slicer note: ${plate.warnings.join(' ')} The separate 44° support test adds zero supports, but dry-fit the parts before committing to a batch.`;card.append(warning);}
+return card;
+}));
+this.updateEta();
+}
+base(){return this.nozzle==='0.2'?'print_batches_nozzle0.2':'print_batches';}
+async load(){try{
+const nozzle=this.nozzle;
+document.querySelectorAll('[data-nozzle]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nozzle===nozzle)));
+$('nozzleNote').textContent=nozzle==='0.2'?'Same parts and voxels as the 0.4 mm kit, except the house number: a 1.8 × 1.4 mm tile with 0.2 mm strokes instead of 4.5 × 3.5 mm with 0.5 mm strokes. Load 0.2 mm nozzles on both extruders.':'The standard kit. The house number has 0.5 mm strokes on a 4.5 × 3.5 mm tile.';
+$('sliceProfile').textContent=`Bambu Studio 2.9.1 · H2D · ${nozzle} mm nozzles · PLA Matte + PLA Basic · 0.1 mm layers, ${nozzle==='0.2'?'0.1':'0.2'} mm first layer · supports off.`;
+const viewer=`index.html?mode=glued&dims=0${nozzle==='0.2'?'&nozzle=0.2':''}`;if($('houseViewer').getAttribute('src')!==viewer)$('houseViewer').src=viewer;
+const reports=await Promise.all([1,2,3,4].map(async n=>{const r=await fetch(`${this.base()}/houses_${n}/summary.json`);if(!r.ok)throw Error(r.status);return r.json();}));
+if(nozzle!==this.nozzle)return;
+this.reports=reports;
+$('batchComparison').replaceChildren();
+for(const r of this.reports){const row=document.createElement('tr');for(const value of [r.copies,r.plates.length,this.duration(r.seconds),this.duration(r.seconds/r.copies),`${Math.round(r.total_grams)} g`]){const td=document.createElement('td');td.textContent=value;row.append(td);}$('batchComparison').append(row);}
+this.show(this.copies);
+}catch(e){$('batchSummary').textContent='Print plans could not be loaded. Refresh to try again.';}}
+constructor(){this.copies=1;this.layout='preview';this.nozzle=new URLSearchParams(location.search).get('nozzle')==='0.2'?'0.2':'0.4';document.querySelectorAll('[data-nozzle]').forEach(b=>b.addEventListener('click',()=>{this.nozzle=b.dataset.nozzle;const url=new URL(location.href);if(this.nozzle==='0.2')url.searchParams.set('nozzle','0.2');else url.searchParams.delete('nozzle');history.replaceState(null,'',url);this.load();}));this.setStartNow();$('startNow').addEventListener('click',()=>this.setStartNow());for(const id of ['printStart','platePause'])$(id).addEventListener('input',()=>this.updateEta());document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>{this.layout=b.dataset.layout;this.show(this.copies);}));document.querySelectorAll('[data-copies]').forEach(b=>b.addEventListener('click',()=>this.show(Number(b.dataset.copies))));this.load();}
+}
+new PrintPlanner();
+fetch('support_final/check_panels_support_results.json').then(r=>r.json()).then(rows=>{const pass=rows.filter(r=>!r.error&&!r.support_blocks&&!r.warnings.length).length;$('sliceSummary').textContent=`Bambu Studio: ${pass} of ${rows.length} parts need zero support at a 44° threshold. ${rows.some(r=>r.warnings.length)?'See per-part warnings below.':'No warnings in these support-enabled checks; batch-slice notes appear above.'} These are digital checks; physical print and glue-fit validation are still pending.`;for(const row of rows){const tr=document.createElement('tr');for(const value of [row.panel.replaceAll('_',' '),row.error||row.support_blocks,row.warnings.join(', ')||'None']){const td=document.createElement('td');td.textContent=value;tr.append(td);}$('checks').append(tr);}});
+</script></main></body></html>

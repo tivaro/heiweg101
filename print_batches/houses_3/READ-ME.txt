@@ -1,0 +1,12 @@
+3 complete Heiweg 101 kits, including the 8 optional braces per house.
+Bambu H2D, 0.4 mm nozzles, 0.1 mm layers (0.2 mm first layer), PLA Matte Terracotta, Dark Blue and Ivory White; PLA Basic Yellow and Black, supports off.
+Open each plate project in Bambu Studio. The plate positions, part colors and print orientation are included.
+Plate 1: external spool / left nozzle: white. AMS / right nozzle: black, red, yellow, blue.
+Plate 2: external spool / left nozzle: white. AMS / right nozzle: black, red, yellow, blue.
+Plate 3: external spool / left nozzle: white. AMS / right nozzle: black, red, yellow, blue.
+Match the external spool for each plate; some batches change assignments between plates.
+Projects use Custom/Manual nozzle grouping. Match the colors to actual spools and re-slice before printing.
+Glue the flat mating faces of ridge_north and ridge_south together; retain their supplied print orientation.
+Arachne walls retain small details; interface shells and full top walls keep color surfaces continuous.
+Keep the purge tower in the reserved area. The diagrams show bounding footprints; parts do not touch.
+Times are slicer estimates including preparation and color changes, excluding cooling, plate changes and assembly.
