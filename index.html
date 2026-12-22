@@ -33,10 +33,24 @@ a{color:#355b69;text-underline-offset:3px}
 #hudClose{position:absolute;top:12px;right:12px;width:28px;height:28px;padding:0;border:0;background:transparent;color:#73818a}
 #hudOpen{display:none;position:fixed;z-index:1;top:18px;left:18px;width:44px;height:44px;background:#fffffff2;box-shadow:0 4px 20px #253c5020;font-size:17px}
 #loadError{display:none;position:fixed;z-index:3;top:0;left:0;right:0;background:#c12e1f;color:#fff;padding:8px 14px;font-size:13px;text-align:center}
+#layerRail{position:fixed;z-index:1;right:18px;top:50%;transform:translateY(-50%);width:96px;height:min(72vh,600px);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border-radius:14px;background:#fffffff2;box-shadow:0 4px 20px #253c5020;font-size:11px;color:#66757f;text-align:center}
+#layerRail[hidden]{display:none}
+#layerRail .rail-title{font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:.12em;color:#73818a}
+#layerNumber{width:64px;font:600 18px system-ui;text-align:center;color:#243f4a;border:1px solid #dce3e6;border-radius:7px;padding:3px 0;background:#fff}
+#sliceLayer{flex:1;min-height:0;width:24px;min-width:0;writing-mode:vertical-lr;direction:rtl;margin:4px 0;accent-color:#355b69;cursor:pointer}
+#layerHeight{font-weight:600;color:#243f4a}#layerParts{line-height:1.35}
 @media(max-width:600px){#hud{left:12px;top:12px;width:calc(100% - 24px);max-height:calc(100% - 24px);padding:20px}.filament-swatch{width:40px;height:40px}.btns button{min-height:40px}.seg label{padding:10px 0}#hudClose{width:36px;height:36px}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
-</head><body><main><canvas id="c" role="img" aria-label="Interactive 3D model of the Heiweg 101 ornament. Visual only — use the control panel below to change the view and explore the panel assembly."></canvas>
+</head><body><main><div id="layerRail" role="group" aria-label="Print layer" hidden>
+  <div class="rail-title">Layer</div>
+  <input id="layerNumber" type="number" min="1" step="1" value="1" aria-label="Print layer number" title="Type a layer number; arrow keys step one layer">
+  <div>of <span id="layerMax"></span></div>
+  <input type="range" id="sliceLayer" min="1" max="1" value="1" aria-label="Print layer" title="Every part shows the layers the printer has finished at this plate layer, in its assembled position">
+  <div id="layerHeight"></div>
+  <div id="layerParts" role="status"></div>
+</div>
+<canvas id="c" role="img" aria-label="Interactive 3D model of the Heiweg 101 ornament. Visual only — use the control panel below to change the view and explore the panel assembly."></canvas>
 <button id="hudOpen" aria-label="Show panel" title="Show the control panel">☰</button>
 <!-- a sibling of #hud, not a child: #hud can be collapsed (the narrow-viewport "see the model"
      toggle), and an error that fires while it's collapsed must still be visible -- a child div's own
@@ -48,9 +62,8 @@ a{color:#355b69;text-underline-offset:3px}
   <button id="hudClose" aria-label="Hide panel" title="Hide the control panel, to see the model full-screen">✕</button>
   <div class="eyebrow">The panel house</div>
   <h1>Heiweg 101</h1>
-  <div class="sub">Nijmegen · 1:101</div>
-  <div class="seg" aria-label="From design to printed paths"><label title="The house as designed, in real colors and materials"><input type="radio" name="mode" value="color"> Full Color</label><label title="The exported voxel geometry, printed as panels and glued together"><input type="radio" name="mode" value="glued"> Voxels</label><label title="Actual Bambu extrusion paths, assembled into the house"><input type="radio" name="mode" value="sliced"> Sliced</label></div>
-  <div class="row" id="nozzleRow"><label for="nozzle" title="The 0.2 mm nozzle prints a smaller house number with 0.2 mm strokes; every other voxel is the same">Nozzle</label><select id="nozzle"><option value="0.4">0.4 mm</option><option value="0.2">0.2 mm · fine house number</option></select></div>
+  <div class="sub">Scale 1:101</div>
+  <div class="seg" aria-label="From design to printed paths"><label title="The consolidated fitted design in its intended colors"><input type="radio" name="mode" value="color"> True Color</label><label title="The exported voxel geometry, printed as panels and glued together"><input type="radio" name="mode" value="glued"> Voxels</label><label title="Actual Bambu extrusion paths, assembled into the house"><input type="radio" name="mode" value="sliced"> Sliced</label></div>
 
   <div class="group" id="filamentPalette">
     <div class="group-title"><h2>Colors</h2><button id="resetColors" type="button">Reset</button></div>
@@ -75,23 +88,20 @@ a{color:#355b69;text-underline-offset:3px}
     <div class="group"><h2>Bambu slice</h2>
       <div id="sliceStatus" class="note" role="status">Loading actual extrusion paths…</div>
       <div class="row"><label for="slicePanel">Part</label><select id="slicePanel"><option value="all">Whole house</option></select></div>
-      <div class="row"><label for="sliceLayer">Print layer</label><input type="range" id="sliceLayer" min="1" max="1" value="1"><output id="sliceLayerValue"></output></div>
       <div class="row"><label><input type="checkbox" id="sliceSingleLayer"> Only this layer</label></div>
       <details><summary>About this preview</summary><div class="note">Every model extrusion is shown with its sliced color, width and height. Bead shape and round joins are approximate; cooling, seams, adhesion and color bleed still need a test print. Purge tower and brim are excluded from the house view.</div>
-      <div class="sub"><a id="sliceProject" download>Download this Bambu project</a> · <a id="sliceManifest" href="sliced_bambu/manifest.json" download>Slice data &amp; provenance</a></div></details>
+      </details>
     </div>
   </div>
-  <div id="panelsOnly" style="display:none">
+  <div id="panelsOnly">
     <div class="group"><h2>Assembly</h2>
       <div class="row"><label for="explode" title="Separate the panels; dormers lift clear of the roof">Exploded</label><input type="range" id="explode" min="0" max="100" value="0"></div>
     </div>
   </div>
-  <details class="group"><summary>Model &amp; downloads</summary>
+  <details class="group"><summary>Model details</summary>
     <div class="row note" id="dimText"></div>
     <div class="sub"><span id="stats"></span></div>
-    <div class="sub"><span id="glbDownload"><a id="glbLink" href="panels_glued.glb" download>Download 3D model</a> · </span><a href="panels.html" target="_top">Print plans &amp; files ↗</a></div>
   </details>
-  <div class="sub" style="margin-top:16px"><a href="panels.html#print-plans" target="_top">Bambu plate layouts ↗</a> · <a href="photos/streetview/" target="_blank" rel="noopener">House photos ↗</a></div>
 
 
 
@@ -103,7 +113,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { loadSlicedPreview } from './sliced-preview.js';
+import { loadSlicedPreview, panelOffset } from './sliced-preview.js';
 
 const $ = id => document.getElementById(id);
 const LAYER_MM = 0.1;
@@ -114,11 +124,11 @@ if (params.get('hud') === '0') hud.style.display = 'none';
 const selectedMode = () => document.querySelector('input[name=mode]:checked').value;
 const isGlued = () => selectedMode() !== 'color';
 const isSliced = () => selectedMode() === 'sliced';
-// Voxel and slice assets for the 0.2 mm nozzle carry this suffix; only the house number differs.
-const nozzleSuffix = () => $('nozzle').value === '0.2' ? '_nozzle0.2' : '';
+const nozzleSuffix = () => $('nozzle')?.value === '0.2' ? '_nozzle0.2' : '';
 
 const filamentColors = {
   red: { name: 'Terracotta', role: 'Bricks', hex: '#B15533', roughness: 0.8 },
+  bow: { name: 'Bow red', role: 'Bow tie', hex: '#CD2929', roughness: 0.65 },
   blue: { name: 'Dark Blue', role: 'Frames and doors', hex: '#042F56', roughness: 0.8 },
   white: { name: 'White', role: 'White details', hex: '#F6F6F2', roughness: 0.8 },
   black: { name: 'Black', role: 'Roof and ironwork', hex: '#161616', roughness: 0.38 },
@@ -138,20 +148,22 @@ for (const [key, info] of Object.entries(filamentColors)) {
   });
   input.addEventListener('change', saveFilamentPalette);
 }
+function hasBow(panel) {
+  return ['inner_house', 'ridge_north', 'ridge_south'].includes(panel);
+}
 function applyFilamentPalette() {
-  $('filamentPalette').hidden = !isGlued();
   for (const [key, source] of Object.entries(filamentColors)) {
     const hex = $(`filament-${key}`).value;
     const custom = hex.toLowerCase() !== source.hex.toLowerCase();
     $(`filament-name-${key}`).textContent = custom ? source.role : source.name;
     $(`filament-hex-${key}`).textContent = hex.toUpperCase();
     $(`filament-${key}`).title = `${source.role}: ${hex.toUpperCase()}`;
-    glued?.traverse(o => {
-      if (!o.isMesh || !o.name.endsWith(`_${key}`)) return;
-      if (o.material.vertexColors) {
-        o.material.vertexColors = false;
-        o.material.needsUpdate = true;
-      }
+    for (const model of [design, glued]) model?.traverse(o => {
+      if (!o.isMesh || o.userData.cap) return;
+      const filament = o.name.split('_').at(-1);
+      const panel = o.parent.name.replace(/^panel_/, '');
+      const slot = filament === 'red' && hasBow(panel) ? 'bow' : filament;
+      if (slot !== key) return;
       o.material.color.set(hex);
       o.material.roughness = source.roughness;
     });
@@ -160,7 +172,7 @@ function applyFilamentPalette() {
   const custom = Object.entries(filamentColors).some(([key, source]) =>
     $(`filament-${key}`).value.toLowerCase() !== (source.sourceHex ?? source.hex).toLowerCase());
   $('paletteNote').textContent = custom
-    ? 'Preview colors · saved in your link. Downloads stay unchanged.'
+    ? 'Preview colors · saved in your link.'
     : 'Click a color to make it yours.';
 }
 function saveFilamentPalette() {
@@ -181,25 +193,7 @@ $('resetColors').addEventListener('click', () => {
 });
 
 const canvas = $('c');
-// A lost WebGL context (GPU driver crash/reset, too many contexts open across tabs, some mobile
-// backgrounding) used to leave the page completely silent -- confirmed live by forcing a real
-// context loss (canvas.getContext('webgl').getExtension('WEBGL_lose_context').loseContext()): the
-// canvas goes blank white, zero console/page errors, nothing telling the user anything is wrong,
-// the exact same "silently stuck" shape loadDesign()'s own showLoadError() already exists to avoid
-// for a failed fetch, just a different trigger this one never covered. Not attempting an in-place
-// recovery on 'webglcontextrestored' (three.js can sometimes do this, but getting every GPU
-// resource re-created correctly is its own real risk of a subtly-wrong partial recovery) --
-// reporting it the same way every other unrecoverable failure on this page already is, and telling
-// the user to reload.
 canvas.addEventListener('webglcontextlost', () => showLoadError({ message: 'the 3D view lost its GPU context' }));
-// WebGL being unavailable from the start (hardware acceleration off, a GPU driver blocklisted by
-// the browser, an old/locked-down browser) is a different failure than losing a context that once
-// worked -- confirmed live by stubbing canvas.getContext to return null before this script runs:
-// THREE.WebGLRenderer's constructor throws synchronously, which previously aborted the whole
-// module with no feedback at all (worse than the lost-context case, since every control's own
-// listener is set up further down this same module and never got the chance to attach). Catch it
-// at the one place it can be thrown and re-throw after showing the banner, so nothing below -- all
-// of which assumes `renderer` exists -- runs against a renderer that was never created.
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
@@ -220,7 +214,6 @@ const labelRenderer = new CSS2DRenderer();
 Object.assign(labelRenderer.domElement.style, { position: 'fixed', top: '0', left: '0', pointerEvents: 'none' });
 document.querySelector('main').appendChild(labelRenderer.domElement);
 
-// house frame: x east 0..8.02, z = -north 0..-10.07
 const C = new THREE.Vector3(4.01, 3.2, -5.03);
 const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8070, 1.25);
 scene.add(hemi);
@@ -238,24 +231,9 @@ const fill = new THREE.DirectionalLight(0xffffff, 0.6);
 fill.position.set(14, 10, 12);
 scene.add(fill);
 
-// relief lighting: a low key light from the camera's upper left, so every face the camera sees is lit at a grazing angle
 const SUN_DEFAULT = new THREE.Vector3(-12, 18, -16);
 function placeLights() {
   const relief = $('relief').checked;
-  // `fill` is a fixed-position DirectionalLight (never moves with the camera): it has a real,
-  // positive contribution to the left/right (eave-side) walls but a *negative* one to front/back
-  // (the gable ends) -- `fill.position` dotted against each wall's own outward normal is positive
-  // for left/right, negative for front/back, so Lambertian shading already clips fill to ~0 for
-  // the gable ends regardless of its intensity. `hemi` (sky-based, omnidirectional) is the only
-  // light here that reaches every wall orientation equally. Confirmed live, not guessed: the old
-  // hemi=0.45/fill=0.15 pair left front/back nearly blank under relief lighting (a real
-  // "shows brick courses" feature doing the opposite of its own job) while left/right, which still
-  // got a real fill contribution, looked fine -- the same grazing sun angle (confirmed
-  // mathematically identical cosine against both wall orientations) proves the sun itself isn't
-  // the asymmetry. Raised hemi only, since it's the one light that can compensate for every wall
-  // orientation uniformly without reintroducing the same imbalance; left fill and the sun's own
-  // grazing angle untouched -- that shallow angle is the actual "reveal relief via shadow" effect
-  // this toggle exists for, not a bug to soften.
   hemi.intensity = relief ? 0.8 : 1.25;
   fill.intensity = relief ? 0.15 : 0.6;
   sun.intensity = relief ? 3.0 : 2.2;
@@ -266,17 +244,10 @@ function placeLights() {
 }
 function render() { placeLights(); renderer.render(scene, camera); labelRenderer.render(scene, camera); }
 window.renderNow = render;
-// For check_viewer_bugs.mjs's own async-race regression test only (the real bug this guards:
-// "A real async race" in PANELS.md -- overlapping loadAsync() calls under network delay each
-// adding their own copy, with nothing removing the earlier ones). A permanent, narrow accessor
-// rather than the one-off `window.scene = scene` debug hook that investigation added and reverted
-// -- this one has an ongoing job (every future run of that check), the same justification as
-// `window.renderNow`/`window.ready` just above and below it, not a stray debug leftover.
 window.sceneChildCount = () => scene.children.length;
 controls.addEventListener('change', render);
 $('relief').addEventListener('input', render);
 
-// ---- camera: the panel covers the left, so shift the image centre into the free area
 const panelWidth = () => hud.style.display === 'none' ? 0 : hud.offsetWidth + 10;
 function resize() {
   const pw = panelWidth();
@@ -287,35 +258,16 @@ function resize() {
   render();
 }
 addEventListener('resize', resize);
-// on a phone-width viewport #hud (min 300-350px wide, up to full height) covers the entire
-// canvas -- confirmed live, headless Chromium at 375x667 and 320x568: the model is 100% hidden
-// behind the sidebar with no way to see it, previously reachable only via the undiscoverable
-// ?hud=0 URL param (shoot.mjs's own screenshot tool). These two buttons expose that same
-// mechanism as a visible, reachable control instead.
 function setHudOpen(open) {
   hud.style.display = open ? '' : 'none';
   $('hudOpen').style.display = open ? 'none' : 'block';
-  // hiding the just-activated button (hudClose or hudOpen) drops focus to <body> by default --
-  // confirmed live: a keyboard user pressing Enter on hudClose needed two Tab presses afterward to
-  // reach hudOpen, not one (Chromium's own tab-order-resume quirk once the element it resumes from
-  // is itself hidden). setHudOpen() only ever runs from one of these two buttons' own click
-  // handlers, so moving focus to whichever one is now visible is always the control the user just
-  // meant to use next, not a focus steal from something unrelated.
   (open ? $('hudClose') : $('hudOpen')).focus();
   resize();
-  // resize() only shifts the already-fitted frustum sideways (camera.setViewOffset); the FIT
-  // views' own zoom distance (setView() below) is computed from panelWidth() at the moment
-  // they're set and baked into camera.position, so it goes stale on toggle -- confirmed live at
-  // 320x568: closing the panel after the default `iso` view (fit with ~10px of "free" width
-  // beside a near-full-width panel) left the house entirely out of frame, not just off-centre.
-  // Named (non-FIT) close-up views don't have this problem, since their camera position never
-  // depended on panelWidth() to begin with.
   if (FIT[currentView]) setView(currentView);
 }
 $('hudClose').onclick = () => setHudOpen(false);
 $('hudOpen').onclick = () => setHudOpen(true);
 $('hudOpen').style.display = hud.style.display === 'none' ? 'block' : 'none';
-// presets fit the visible model from a direction; the named views are fixed close-ups (also used by ?view=)
 const FIT = { iso: [-13, 2.8, -17], front: [0, 0.15, -1], back: [0, 0.15, 1], left: [1, 0.15, 0], right: [-1, 0.15, 0], top: [0, 1, 0.001], bottom: [0, -1, -0.003] };
 const views = {
   houseNumber: [[2.95, 1.8, -11], [2.95, 1.8, -10.07]],
@@ -368,12 +320,6 @@ function fitView(direction) {
 }
 let currentView;
 function setView(v) {
-  // a bad `v` (a stale shared link, or an extra positional arg in shoot.mjs's own CLI becoming
-  // the view name by accident -- see its own comment) used to throw here (`views[v]` is undefined,
-  // destructuring it crashes) -- confirmed live: `?view=totallybogus` left `window.ready` unset
-  // forever, with only the unrelated-looking "Failed to load a 3D model" banner to show for it.
-  // console.error (not .warn) so shoot.mjs's own console listener, which only matches 'error', still
-  // catches a bad view name -- falling back doesn't mean losing that signal.
   if (!FIT[v] && !views[v]) { console.error(`setView: unknown view "${v}", falling back to iso`); v = 'iso'; }
   currentView = v;
   if (FIT[v]) {
@@ -395,13 +341,8 @@ document.querySelectorAll('#hud button[data-v]').forEach(b => b.onclick = async 
       updateSliceControls();
     }
   }
-  // fixed-position close-ups (porchWide: not in FIT) are framed for the assembled house -- in
-  // Panels glued mode with explode > 0 the porch panel has moved away from that framing entirely,
-  // so the "close-up" lands on an arbitrary patch of brick instead. Un-exploding first keeps the
-  // close-up meaningful; FIT views (front/back/left/right/top/bottom/iso) re-fit every time
-  // regardless, so they're unaffected and stay exploded.
   if (!FIT[b.dataset.v] && isSliced()) { $('slicePanel').value = 'all'; updateSliceControls(); }
-  if (!FIT[b.dataset.v] && isGlued() && +$('explode').value > 0) {
+  if (!FIT[b.dataset.v] && +$('explode').value > 0) {
     $('explode').value = 0;
     await applyGlued();
     await applySliced();
@@ -410,7 +351,6 @@ document.querySelectorAll('#hud button[data-v]').forEach(b => b.onclick = async 
   setView(b.dataset.v); applySection();
 });
 
-// ---- section: clip everything above a height; back faces drawn unlit in the part color read as the cut surface
 const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6);
 const clipping = { clippingPlanes: [clipPlane], clipShadows: true };
 function addCaps(meshes, capMaterial) {
@@ -429,17 +369,13 @@ function applySection() {
 }
 $('section').addEventListener('input', applySection);
 
-const parts = {};
-
-// ---- dimensions at the exported print scale
 const dims = new THREE.Group();
 scene.add(dims);
 function visibleBox() {
   const box = new THREE.Box3();
   if (sliced?.root.visible) return sliced.visibleBox();
   if (glued?.visible) return box.setFromObject(glued);
-  for (const p of Object.values(parts)) if (p.mesh.visible) box.expandByObject(p.mesh);
-  return box;
+  return design ? box.setFromObject(design) : box;
 }
 function dimLine(a, b, text, offset, color) {
   const g = new THREE.Group();
@@ -452,13 +388,6 @@ function dimLine(a, b, text, offset, color) {
   return g;
 }
 function applyDims() {
-  // dimLine() below builds fresh Line/BufferGeometry/Material objects on every call (every mode
-  // switch, every section/explode slider move); Group.clear() only detaches them from the scene
-  // graph, it never frees their GPU buffers -- THREE's own renderer keeps an internal uuid-keyed
-  // cache alive until geometry.dispose()/material.dispose() fire, so skipping this leaks a little
-  // GPU memory every redraw (confirmed with forced `window.gc()` + heap snapshots across repeated
-  // mode switches: JS heap kept climbing ~22 KB per switch even after GC, the signature of objects
-  // still referenced by the renderer's own cache, not pending collection).
   dims.traverse(o => { if (o.isCSS2DObject) o.element.remove(); if (o.isLine) { o.geometry.dispose(); o.material.dispose(); } });
   dims.clear();
   const box = visibleBox();
@@ -478,290 +407,123 @@ function applyDims() {
 }
 $('dims').addEventListener('input', () => { applyDims(); applySection(); });
 
-// ---- models: architectural reference and the frozen panel assembly
 const loader = new GLTFLoader();
 const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath('vendor/jsm/libs/draco/');
 loader.setDRACOLoader(dracoLoader);
-function designEnvironment(monochrome = false) {
-  const sky = document.createElement('canvas');
-  sky.width = 1024; sky.height = 512;
-  const ctx = sky.getContext('2d');
-  const gradient = ctx.createLinearGradient(0, 0, 0, sky.height);
-  gradient.addColorStop(0, '#8aafc9');
-  gradient.addColorStop(0.45, '#e1e7e5');
-  gradient.addColorStop(0.68, '#b6c1ac');
-  gradient.addColorStop(1, '#6c7565');
-  ctx.fillStyle = gradient; ctx.fillRect(0, 0, sky.width, sky.height);
-  // Soft outdoor reflections keep the glazing readable without exposing the empty model interior.
-  for (let i = 0; i < 80; i++) {
-    const x = ((i * 137.51) % 1024), y = 265 + Math.sin(i * 2.7) * 85;
-    const radius = 20 + (i * 17 % 38);
-    ctx.fillStyle = i % 2 ? '#3e503c' : '#607254';
-    ctx.beginPath(); ctx.ellipse(x, y, radius, radius * 1.4, 0, 0, Math.PI * 2); ctx.fill();
-  }
-  if (monochrome) {
-    const pixels = ctx.getImageData(0, 0, sky.width, sky.height);
-    for (let i = 0; i < pixels.data.length; i += 4) {
-      const gray = pixels.data[i] * 0.2126 + pixels.data[i + 1] * 0.7152 + pixels.data[i + 2] * 0.0722;
-      pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = gray;
-    }
-    ctx.putImageData(pixels, 0, 0);
-  }
-  const texture = new THREE.CanvasTexture(sky);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.mapping = THREE.EquirectangularReflectionMapping;
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const environment = pmrem.fromEquirectangular(texture);
-  texture.dispose(); pmrem.dispose();
-  return environment;
-}
-function designGlassMaterial() {
-  const environment = designEnvironment();
-  const material = new THREE.MeshPhysicalMaterial({
-    color: '#192123', roughness: 0.055, metalness: 0,
-    envMap: environment.texture, envMapIntensity: 3.0,
-    clearcoat: 1, clearcoatRoughness: 0.08, ...clipping,
-  });
-  material.addEventListener('dispose', () => environment.dispose());
-  return material;
-}
-
-function replaceDesignHouseNumber(mesh) {
-  const geometry = mesh.geometry, position = geometry.getAttribute('position');
-  const colors = geometry.getAttribute('color'), index = geometry.index;
-  const solid = [];
-  for (let i = 0; i < index.count; i += 3) {
-    const v = index.getX(i);
-    const inPlaque = position.getX(v) > 2.723 && position.getX(v) < 3.182
-      && position.getY(v) > 1.621 && position.getY(v) < 1.979
-      && position.getZ(v) < -10.058;
-    const blue = colors.getX(v) < 0.01 && colors.getZ(v) > 0.5;
-    const white = colors.getX(v) > 0.82 && colors.getY(v) > 0.8 && colors.getZ(v) > 0.75;
-    if (!(inPlaque && (blue || white))) solid.push(index.getX(i), index.getX(i + 1), index.getX(i + 2));
-  }
-  geometry.setIndex(solid);
-
-  const face = document.createElement('canvas');
-  face.width = 1024; face.height = 960;
-  const ctx = face.getContext('2d');
-  ctx.fillStyle = '#505149'; ctx.fillRect(0, 0, face.width, face.height);
-  ctx.strokeStyle = '#77756a'; ctx.lineWidth = 9;
-  ctx.beginPath(); ctx.roundRect(35, 35, 954, 890, 65); ctx.stroke();
-  ctx.fillStyle = '#ffffff08';
-  for (let i = 0; i < 3000; i++) ctx.fillRect(i * 137 % 1024, i * 241 % 960, 2, 2);
-  ctx.fillStyle = '#e9e7db';
-  // Compact serif digits modeled after the rectified front photo, without font stretching.
-  for (const x of [0, 528]) {
-    ctx.beginPath();
-    ctx.moveTo(x + 188, 275); ctx.lineTo(x + 255, 210); ctx.lineTo(x + 282, 210);
-    ctx.lineTo(x + 282, 715); ctx.quadraticCurveTo(x + 282, 738, x + 330, 742);
-    ctx.lineTo(x + 330, 766); ctx.lineTo(x + 170, 766); ctx.lineTo(x + 170, 742);
-    ctx.quadraticCurveTo(x + 224, 738, x + 224, 715); ctx.lineTo(x + 224, 290);
-    ctx.lineTo(x + 188, 303); ctx.closePath(); ctx.fill();
-  }
-  ctx.beginPath(); ctx.ellipse(512, 480, 142, 290, 0, 0, Math.PI * 2);
-  ctx.ellipse(512, 480, 82, 241, 0, 0, Math.PI * 2); ctx.fill('evenodd');
-  const texture = new THREE.CanvasTexture(face);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const front = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.65, ...clipping });
-  front.addEventListener('dispose', () => texture.dispose());
-  const edge = new THREE.MeshStandardMaterial({ color: '#464940', roughness: 0.8, ...clipping });
-  // About three brick courses high in the rectified photo, beside the entrance quoin.
-  const width = 0.18, height = 0.17, radius = 0.012;
-  const outline = new THREE.Shape();
-  outline.moveTo(-width / 2 + radius, -height / 2);
-  outline.lineTo(width / 2 - radius, -height / 2);
-  outline.quadraticCurveTo(width / 2, -height / 2, width / 2, -height / 2 + radius);
-  outline.lineTo(width / 2, height / 2 - radius);
-  outline.quadraticCurveTo(width / 2, height / 2, width / 2 - radius, height / 2);
-  outline.lineTo(-width / 2 + radius, height / 2);
-  outline.quadraticCurveTo(-width / 2, height / 2, -width / 2, height / 2 - radius);
-  outline.lineTo(-width / 2, -height / 2 + radius);
-  outline.quadraticCurveTo(-width / 2, -height / 2, -width / 2 + radius, -height / 2);
-  const body = new THREE.ExtrudeGeometry(outline, { depth: 0.004, bevelEnabled: false, curveSegments: 6 });
-  const uv = body.getAttribute('uv'), vertices = body.getAttribute('position');
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, vertices.getX(i) / width + 0.5, vertices.getY(i) / height + 0.5);
-  const plaque = new THREE.Mesh(body, [front, edge]);
-  plaque.name = 'design_house_number';
-  plaque.rotation.y = Math.PI;
-  plaque.position.set(3.09, 1.8, -10.072);
-  plaque.castShadow = plaque.receiveShadow = true;
-  mesh.parent.add(plaque);
-  parts.house_number = { mesh: plaque };
-}
-
-function separateDesignMaterial(mesh, name, sourceColor, material, include = () => true) {
-  const geometry = mesh.geometry, colors = geometry.getAttribute('color'), index = geometry.index;
-  const positions = geometry.getAttribute('position'), reference = new THREE.Color(sourceColor);
-  const selected = [], solid = [];
-  for (let i = 0; i < index.count; i += 3) {
-    const v = index.getX(i);
-    // The architectural GLB packs several materials into indexed meshes with 8-bit linear colors.
-    const matches = Math.abs(colors.getX(v) - reference.r) < 0.006
-      && Math.abs(colors.getY(v) - reference.g) < 0.006
-      && Math.abs(colors.getZ(v) - reference.b) < 0.006 && include(positions, v);
-    (matches ? selected : solid).push(index.getX(i), index.getX(i + 1), index.getX(i + 2));
-  }
-  if (!selected.length) return;
-  const detail = new THREE.Mesh(geometry.clone(), material);
-  detail.geometry.setIndex(selected);
-  detail.name = name;
-  detail.position.copy(mesh.position); detail.quaternion.copy(mesh.quaternion); detail.scale.copy(mesh.scale);
-  detail.receiveShadow = true;
-  detail.castShadow = material.metalness > 0;
-  geometry.setIndex(solid);
-  mesh.parent.add(detail);
-  parts[name] = { mesh: detail };
-}
-
-let design, designGlbHref, designStats;
-async function loadDesign() {
-  const name = 'heiweg101_pitched';
-  const [g, stats] = await Promise.all([loader.loadAsync(`${name}.glb`), fetch(`${name}.json`).then(r => r.json())]);
-  designStats = `${stats.groups.brick.toLocaleString()} bricks · ${stats.triangles.toLocaleString()} triangles`;
-  $('stats').textContent = designStats;
-  designGlbHref = `${name}.glb`;
-  if (design) { scene.remove(design); design.traverse(o => { o.geometry?.dispose(); for (const material of [o.material].flat()) material?.dispose(); }); }
-  for (const k of Object.keys(parts)) delete parts[k];
-  const meshes = [];
-  g.scene.traverse(o => { if (o.isMesh) meshes.push(o); });
-  const glass = designGlassMaterial();
-  const metalEnvironment = designEnvironment(true);
-  const zinc = new THREE.MeshStandardMaterial({ color: '#8e9699', roughness: 0.48, metalness: 0.7, envMap: metalEnvironment.texture, ...clipping });
-  const steel = new THREE.MeshStandardMaterial({ color: '#b7bdc1', roughness: 0.22, metalness: 0.9, envMap: metalEnvironment.texture, ...clipping });
-  const aluminum = new THREE.MeshStandardMaterial({ color: '#a7adb0', roughness: 0.38, metalness: 0.8, envMap: metalEnvironment.texture, ...clipping });
-  zinc.addEventListener('dispose', () => metalEnvironment.dispose());
-  for (const o of meshes) {
-    const name = (o.name || o.parent?.name || '').replace(/_\d+$/, '');
-    if (name === 'rest') {
-      replaceDesignHouseNumber(o);
-      separateDesignMaterial(o, 'design_glazing', '#8492a0', glass);
-      separateDesignMaterial(o, 'design_gutters', '#969a9e', zinc);
-    }
-    if (name === 'solids') {
-      separateDesignMaterial(o, 'design_downpipes', '#f0f0ec', zinc);
-      separateDesignMaterial(o, 'design_flue', '#bec0c2', steel);
-      separateDesignMaterial(o, 'design_lamp_housing', '#eceae4', aluminum,
-        (p, i) => p.getX(i) > 8 && p.getY(i) > 2.5 && p.getY(i) < 3.2 && p.getZ(i) > -4.4 && p.getZ(i) < -4);
-    }
-    // satin roofs: a highlight on each tile course keeps dark roofs readable
-    o.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: name.endsWith('roof') ? 0.55 : 0.85, metalness: 0, ...clipping });
-    o.castShadow = o.receiveShadow = true;
-    o.visible = !['floor', 'floor_text', 'hanger'].includes(name);
-    const part = { mesh: o };
-    parts[name] = part;
-  }
-  addCaps(meshes, () => new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, ...clipping }));
-  design = g.scene;
-  scene.add(design);
-}
-// ---- panels assembled in place, with an exploded-view slider
-let glued, explodeDirs, gluedInfo, gluedLoad;
+let design, glued, gluedInfo, gluedLoad, explodeDirs;
 let sliced, slicedLoad;
-// For check_viewer_bugs.mjs's own exploded-view regression test only -- same narrow, ongoing-job
-// justification as window.renderNow/window.sceneChildCount above: the manifest-to-scene wiring
-// below (explodeDirs -> getObjectByName -> position.set) has no other way to verify from outside
-// the page that it's actually moving the real node the slider claims to move.
+
+function preparePanels(root, voxels) {
+  const meshes = [];
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    o.material = new THREE.MeshStandardMaterial({ flatShading: true, ...clipping });
+    o.castShadow = o.receiveShadow = true;
+    meshes.push(o);
+  });
+  if (!voxels) addCaps(meshes, mesh => {
+    const cap = new THREE.MeshBasicMaterial({ side: THREE.BackSide, ...clipping });
+    cap.color = mesh.material.color;
+    return cap;
+  });
+  scene.add(root);
+  return root;
+}
+
+async function loadDesign() {
+  const [gl, manifest, info] = await Promise.all([
+    loader.loadAsync('panels_design.glb'),
+    fetch('panels_design_manifest.json').then(r => r.json()),
+    fetch('panels_settings_full.json').then(r => r.json()),
+  ]);
+  design = preparePanels(gl.scene, false);
+  explodeDirs = manifest;
+  gluedInfo = info;
+}
+
 window.gluedPanelPos = name => { const p = glued?.getObjectByName(`panel_${name}`)?.position; return p ? [p.x, p.y, p.z] : null; };
 async function applyGlued() {
-  if (isGlued() && !glued) {
-    // Share in-flight loads; clear failed promises so a later switch can retry.
+  if (selectedMode() === 'glued' && !glued) {
     $('loadError').style.display = 'none';
     const suffix = nozzleSuffix();
-    gluedLoad ??= Promise.all([
-      loader.loadAsync(`panels_glued${suffix}.glb`),
-      fetch(`panels_glued_manifest${suffix}.json`).then(r => r.json()),
-      fetch('panels_settings_full.json').then(r => r.json()),
-    ]).catch(e => { gluedLoad = undefined; throw e; });
-    const [gl, manifest, info] = await gluedLoad;
-    if (!glued && suffix === nozzleSuffix()) {
-      gl.scene.traverse(o => {
-        if (!o.isMesh) return;
-        const sourceColors = o.geometry.getAttribute('color');
-        if (sourceColors) {
-          const linearColors = new Float32Array(sourceColors.count * 3);
-          const color = new THREE.Color();
-          for (let i = 0; i < sourceColors.count; i++) {
-            color.setRGB(sourceColors.getX(i), sourceColors.getY(i), sourceColors.getZ(i)).convertSRGBToLinear().toArray(linearColors, i * 3);
-          }
-          o.geometry.setAttribute('color', new THREE.BufferAttribute(linearColors, 3));
-        }
-        o.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: /_(black|yellow)$/.test(o.name) ? 0.38 : 0.8, flatShading: true });
-        o.castShadow = o.receiveShadow = true;
-      });
-      glued = gl.scene;
-      explodeDirs = manifest;
-      gluedInfo = info;
-      scene.add(glued);
-    }
+    gluedLoad ??= loader.loadAsync(`panels_glued${suffix}.glb`).catch(e => { gluedLoad = undefined; throw e; });
+    const gl = await gluedLoad;
+    if (!glued && suffix === nozzleSuffix()) glued = preparePanels(gl.scene, true);
   }
-  const on = isGlued();
-  $('nozzleRow').style.display = on ? '' : 'none';
-  $('panelsOnly').style.display = on ? 'block' : 'none';
-  design.visible = !on;
+  design.visible = !isGlued();
+  if (glued) glued.visible = isGlued() && !isSliced();
   if (sliced) sliced.root.visible = isSliced();
   $('slicedOnly').style.display = isSliced() ? 'block' : 'none';
-  if (!glued) return;
-  glued.visible = on && !isSliced();
-  if (!on) return;
-  const t = ($('explode').value / 100) * 3.0; // metres at full explode
+  if (isSliced()) return;
+  const assembly = design.visible ? design : glued;
+  const t = ($('explode').value / 100) * 7.0;
   for (const [name, info] of Object.entries(explodeDirs)) {
-    const node = glued.getObjectByName(`panel_${name}`);
-    if (node) node.position.set(info.dir[0] * t, info.dir[1] * t, info.dir[2] * t);
+    const node = assembly.getObjectByName(`panel_${name}`);
+    if (node) node.position.set(...panelOffset(info, t));
   }
 }
 function updateSliceControls() {
   if (!sliced) return;
   const previousMax = +$('sliceLayer').max;
   const part = $('slicePanel').value;
-  const maximum = part === 'all' ? sliced.manifest.layer_count : Math.max(...sliced.manifest.groups.filter(group => group.panel === part).map(group => group.layers.at(-1)[0]));
+  const lastLayer = sliced.lastLayer ??= Object.fromEntries(sliced.manifest.objects.map(object => [object.name,
+    Math.max(...sliced.manifest.groups.filter(group => group.panel === object.name).map(group => group.layers.at(-1)[0]))]));
+  const maximum = part === 'all' ? sliced.manifest.layer_count : lastLayer[part];
   const atEnd = +$('sliceLayer').value === previousMax;
   $('sliceLayer').max = maximum;
   if (atEnd) $('sliceLayer').value = maximum;
   const layer = +$('sliceLayer').value;
   sliced.update({ layer, singleLayer: $('sliceSingleLayer').checked,
-    panel: $('slicePanel').value, explode: +$('explode').value / 100 * 3, explodeDirs });
+    panel: $('slicePanel').value, explode: +$('explode').value / 100 * 7, explodeDirs });
   const height = +sliced.manifest.initial_layer_height + (layer - 1) * +sliced.manifest.layer_height;
-  $('sliceLayerValue').textContent = `${layer}/${maximum} · ${height.toFixed(2)} mm`;
+  $('layerNumber').max = maximum;
+  if (document.activeElement !== $('layerNumber')) $('layerNumber').value = layer;
+  $('layerMax').textContent = maximum;
+  $('layerHeight').textContent = `${height.toFixed(2)} mm`;
+  const label = object => object.name === 'accessories_1' ? 'chimney' : object.label;
+  const printing = sliced.manifest.objects.filter(object => (part === 'all' || object.name === part) && lastLayer[object.name] > layer);
+  $('layerParts').textContent = part !== 'all'
+    ? (printing.length ? `${lastLayer[part] - layer} layers to go` : 'Part complete')
+    : !printing.length ? `All ${sliced.manifest.objects.length} parts complete`
+    : printing.length <= 3 ? `Still printing: ${printing.map(label).join(', ')}`
+    : `${printing.length} of ${sliced.manifest.objects.length} parts still printing`;
 }
 async function applySliced() {
   if (isSliced() && !sliced) {
     const base = `sliced_bambu${nozzleSuffix()}`;
-    slicedLoad ??= loadSlicedPreview(base).catch(error => { slicedLoad = undefined; throw error; });
+    slicedLoad ??= loadSlicedPreview(base, { hasBow, bricks: filamentColors.red.hex, bow: filamentColors.bow.hex }).catch(error => { slicedLoad = undefined; throw error; });
     const loaded = await slicedLoad;
     if (!sliced && base === `sliced_bambu${nozzleSuffix()}`) {
       sliced = loaded;
       scene.add(sliced.root);
       const data = sliced.manifest;
-      $('sliceProject').href = `${base}/${data.project_file}`;
-      $('sliceManifest').href = `${base}/manifest.json`;
       $('sliceLayer').max = data.layer_count;
       $('sliceLayer').value = params.get('layer') || data.layer_count;
       for (const object of [...data.objects].sort((a, b) => a.label.localeCompare(b.label))) {
         $('slicePanel').add(new Option(object.label, object.name));
       }
       if (params.get('part') && data.objects.some(object => object.name === params.get('part'))) $('slicePanel').value = params.get('part');
-      const totalSeconds = Math.round(data.seconds);
-      const hours = Math.floor(totalSeconds / 3600), minutes = Math.floor(totalSeconds / 60) % 60, seconds = totalSeconds % 60;
-      $('sliceStatus').textContent = `H2D · ${data.nozzle[0]} mm nozzles · ${data.layer_height} mm layers · ${data.side_spool} external spool. Complete plate estimate: ${hours} h ${minutes} min ${seconds} s, ${data.total_grams.toFixed(1)} g total (${data.model_grams.toFixed(1)} g in the house; ${(data.total_grams - data.model_grams).toFixed(1)} g flushing and other extrusion). ${data.filament_changes} filament changes.`;
+      $('sliceStatus').textContent = `${data.objects.length} assembled parts · ${data.layer_count} layers`;
+      
     }
   }
   if (sliced) sliced.root.visible = isSliced();
+  $('layerRail').hidden = !(isSliced() && sliced);
   if (isSliced()) updateSliceControls();
 }
 ['sliceLayer', 'sliceSingleLayer'].forEach(id => $(id).addEventListener('input', () => { updateSliceControls(); render(); }));
+$('layerNumber').addEventListener('input', () => {
+  const layer = Math.round(+$('layerNumber').value);
+  if (!(layer >= 1 && layer <= +$('sliceLayer').max)) return;
+  $('sliceLayer').value = layer;
+  updateSliceControls(); render();
+});
+$('layerNumber').addEventListener('change', () => { $('layerNumber').value = $('sliceLayer').value; });
 $('slicePanel').addEventListener('change', () => { updateSliceControls(); fitView(camera.position.clone().sub(controls.target)); applyDims(); render(); });
-function updateGlbLink() {
-  $('glbDownload').hidden = isSliced();
-  $('stats').textContent = isSliced() && sliced ? `${sliced.manifest.objects.length} assembled parts · Bambu slice` : designStats;
-  $('glbLink').href = glued?.visible ? `panels_glued${nozzleSuffix()}.glb` : designGlbHref;
+function updateModelDetails() {
+  $('stats').textContent = isSliced() && sliced ? `${sliced.manifest.objects.length} assembled parts · Bambu slice` : `${Object.keys(explodeDirs).length} fitted parts · 45° dormers · compact hanger`;
 }
-// a rejected loadAsync()/fetch() (dropped network, server restart mid-load) was previously
-// unhandled here -- the page just silently stopped updating (confirmed live: window.ready never
-// set on a first-load failure; on a mode-switch failure the radio flips but the old model stays
-// on screen, with no sign anything went wrong). Surface it instead of leaving the UI stuck.
 function showLoadError(e) {
   console.error(e);
   const el = $('loadError');
@@ -772,7 +534,6 @@ let refreshToken = 0;
 async function refresh() {
   if (!design) return;
   $('loadError').style.display = 'none';
-  // Only the latest mode switch updates the download and view controls.
   const token = ++refreshToken;
   try {
     await applyGlued();
@@ -780,40 +541,21 @@ async function refresh() {
     applyFilamentPalette();
   } finally {
     if (token === refreshToken) {
-      updateGlbLink();
+      updateModelDetails();
       applyDims();
       applySection();
     }
   }
 }
 document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => refresh().catch(showLoadError)));
-$('nozzle').addEventListener('change', () => {
-  const url = new URL(location.href);
-  if ($('nozzle').value === '0.2') url.searchParams.set('nozzle', '0.2'); else url.searchParams.delete('nozzle');
-  history.replaceState(null, '', url);
-  for (const root of [glued, sliced?.root]) {
-    if (!root) continue;
-    scene.remove(root);
-    root.traverse(o => { o.geometry?.dispose(); for (const material of [o.material].flat()) material?.dispose(); });
-  }
-  glued = gluedLoad = sliced = slicedLoad = undefined;
-  const part = $('slicePanel').value;
-  $('slicePanel').length = 1;
-  params.set('part', part);
-  refresh().then(render).catch(showLoadError);
-});
+
 $('explode').addEventListener('input', async () => { try { await applyGlued(); await applySliced(); fitView(camera.position.clone().sub(controls.target)); applyDims(); applySection(); render(); } catch (e) { showLoadError(e); } });
 
 const initialMode = ['color', 'sliced'].includes(params.get('mode')) ? params.get('mode') : 'glued';
 document.querySelector(`input[name=mode][value=${initialMode}]`).checked = true;
 $('dims').checked = params.get('dims') !== '0';
-if (params.get('nozzle') === '0.2') $('nozzle').value = '0.2';
 if (params.get('explode')) $('explode').value = params.get('explode');
 resize();
-// narrow screens: the hud's own near-full width/height leaves no room for the model at all (confirmed
-// live, 390x844 real-phone emulation: #hud covers 90% of the width, 97% of the height, the model
-// 100% hidden with no visual hint the existing hudClose button would reveal it) -- default closed
-// there, same as an explicit ?hud=0, but only when the caller didn't already ask for either state.
 if (params.get('hud') === null && matchMedia('(max-width:600px)').matches) setHudOpen(false);
 try {
   await loadDesign();

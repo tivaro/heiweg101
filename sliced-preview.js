@@ -1,5 +1,17 @@
 import * as THREE from 'three'
 
+// Both views use the same piecewise linear motion recorded with the assembled meshes.
+export function panelOffset(info, distance) {
+  if (!info?.path) return (info?.dir || [0, 0, 0]).map(value => value * distance)
+  const path = info.path
+  const i = path.findIndex(point => point[0] >= distance)
+  if (i < 0) return path.at(-1).slice(1)
+  if (i === 0) return path[0].slice(1)
+  const a = path[i - 1], b = path[i]
+  const fraction = (distance - a[0]) / (b[0] - a[0])
+  return [1, 2, 3].map(axis => a[axis] + fraction * (b[axis] - a[axis]))
+}
+
 // Each instance is one deposited move, with Bambu's centerline, width and height.
 // The flattened bead is an approximation; gaps in the paths remain gaps here.
 function beadMaterial(color, layerMinimum) {
@@ -88,7 +100,7 @@ async function checkedFetch(url) {
   return response
 }
 
-export async function loadSlicedPreview(base = 'sliced_bambu') {
+export async function loadSlicedPreview(base = 'sliced_bambu', palette) {
   const manifest = await (await checkedFetch(`${base}/manifest.json`)).json()
   const compressed = await checkedFetch(`${base}/${manifest.payload}`)
   const bytes = await new Response(
@@ -110,7 +122,8 @@ export async function loadSlicedPreview(base = 'sliced_bambu') {
   }
   const template = beadTemplate()
   const layerMinimum = { value: 0 }
-  const materials = manifest.colors.map(color => beadMaterial(color, layerMinimum))
+  // One physical spool can supply both bricks and bows on a shared plate.
+  const materials = new Map()
   const groups = manifest.groups.map(info => {
     const geometry = new THREE.InstancedBufferGeometry()
     geometry.index = template.index
@@ -130,7 +143,11 @@ export async function loadSlicedPreview(base = 'sliced_bambu') {
     bounds.expandByScalar(0.3)
     geometry.boundingBox = bounds
     geometry.boundingSphere = bounds.getBoundingSphere(new THREE.Sphere())
-    const mesh = new THREE.Mesh(geometry, materials[info.filament])
+    const source = manifest.colors[info.filament].toLowerCase()
+    const slot = palette && palette.hasBow(info.panel) && source === palette.bricks.toLowerCase()
+      ? palette.bow.toLowerCase() : source
+    if (!materials.has(slot)) materials.set(slot, beadMaterial(slot, layerMinimum))
+    const mesh = new THREE.Mesh(geometry, materials.get(slot))
     mesh.name = `${info.panel}_${info.filament}_${info.feature}`
     mesh.frustumCulled = false
     panels.get(info.panel).frame.add(mesh)
@@ -146,8 +163,7 @@ export async function loadSlicedPreview(base = 'sliced_bambu') {
     layerMinimum.value = singleLayer ? layer : 0
     for (const [name, item] of panels) {
       item.panel.visible = panel === 'all' || panel === name
-      const direction = explodeDirs[name]?.dir || [0, 0, 0]
-      item.panel.position.set(...direction.map(value => value * explode))
+      item.panel.position.set(...panelOffset(explodeDirs[name], explode))
     }
     for (const { info, mesh } of groups) {
       const end = info.layers.findIndex(([number]) => number > layer)
@@ -163,10 +179,10 @@ export async function loadSlicedPreview(base = 'sliced_bambu') {
     return bounds
   }
   function setFilamentColor(source, color, roughness) {
-    const index = manifest.colors.findIndex(value => value.toLowerCase() === source.toLowerCase())
-    if (index < 0) return
-    materials[index].color.set(color)
-    materials[index].roughness = roughness
+    const material = materials.get(source.toLowerCase())
+    if (!material) return
+    material.color.set(color)
+    material.roughness = roughness
   }
   return { root, manifest, update, visibleBox, setFilamentColor }
 }
